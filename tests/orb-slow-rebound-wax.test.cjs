@@ -34,3 +34,52 @@ for (const reducedMotion of [false, true]) test(`local slow-rebound orb + thin w
     t.diagnostic(JSON.stringify({reducedMotion,comparedCoreFrames:compared,records}));
   }finally{wax.dispose();g.dispose();}
 });
+
+for (const ms of [75, 85]) test(`slow orb thin wax verifies rigid fragments at the dent rim (${ms}ms)`, async t => {
+  const THREE = await import('three');
+  const { getOrbFeel } = await import('../src/orb-feels.mjs');
+  const { getWaxPreset } = await import('../src/wax-presets.mjs');
+  const { createSurfaceGeometry } = await import('../src/surface-clay.mjs');
+  const { updateIndexedNormals } = await import('../src/orb-normals.mjs');
+  const { geometryOK } = require('./helpers/wax-style-probe.cjs');
+  const mesh = readMesh('./assets/models/squishy-orb.glb');
+  const rest = Float32Array.from(mesh.positions), normals = Float32Array.from(mesh.normals);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(rest, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setIndex(mesh.indices);
+  const safety = createSurfaceGeometry(rest.slice(), normals.slice(), mesh.indices);
+  const core = getOrbFeel('slow-rebound').createDeformation(geometry.attributes.position.array, normals.slice(), {
+    getPressDirection: () => [0, .3082255125, .9513133168],
+    constrainPress: safety.createContactSafety({ uniform: true, adaptiveChart: true }),
+    getPressRadius: (i, direction) => safety.contactRadius(i, direction),
+  });
+  // Same front face nearest (0, .03) and view direction as the touch probe.
+  const point = [.002309096289781822, .04157637327859358, .9982397357622781];
+  let now = 0;
+  const wax = getWaxPreset('thin-wax').create({ styleId: 'orb', geometry, restPositions: rest, restNormals: normals, clock: () => now });
+  try {
+    core.begin(point); wax.begin(point);
+    const dt = ms / 1000;
+    let detached;
+    for (let frame = 1; frame <= 40; frame++) {
+      now += dt;
+      core.step(dt);
+      updateIndexedNormals(geometry);
+      if (!wax.step(dt).changed) wax.sync();
+      const state = wax.getState();
+      if (now <= .5) assert.equal(state.detached, 0);
+      if (now > .5 && now - dt <= .5) assert.equal(state.detached, 3);
+      if (frame >= 14 && frame <= 23) {
+        const geometry = wax.getMetrics({ exhaustive: true });
+        geometryOK({ geometry });
+        assert.ok(geometry.detachedInteriorSamples > 0);
+        if (frame === 16) t.diagnostic(JSON.stringify({ frame, detached: state.detached, minimum: geometry.detachedMinSignedDistance }));
+      }
+      if (frame === 20) { detached = state.detached; core.release(); wax.end(); }
+      if (frame > 20) assert.equal(state.detached, detached);
+    }
+    assert.equal(wax.getState().living, 0);
+    assert.equal(wax.getState().expired, detached);
+  } finally { wax.dispose(); geometry.dispose(); }
+});
