@@ -21,7 +21,11 @@ const output = path.resolve('artifacts/wax-product');
 let browser, server;
 before(async () => {
   fs.mkdirSync(output, { recursive: true });
-  const temporary = path.resolve('.tmp/finished-browser'); fs.mkdirSync(temporary, { recursive: true });
+  // Chrome adds /org.chromium.Chromium.XXXXXX/SingletonSocket under TMPDIR.
+  // Keep this in the project and below Linux's 108-byte sockaddr_un limit.
+  const temporary = path.resolve('.tmp/f'); fs.mkdirSync(temporary, { recursive: true });
+  if (process.platform === 'linux') assert.ok(Buffer.byteLength(temporary + '/org.chromium.Chromium.XXXXXX/SingletonSocket') < 108,
+    'Chromium SingletonSocket path exceeds the Linux socket limit');
   process.env.TEMP = process.env.TMP = process.env.TMPDIR = temporary;
   server = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: port }, stdio: 'ignore' });
   for (let i = 0; i < 100; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
