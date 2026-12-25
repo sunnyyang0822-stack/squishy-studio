@@ -1,0 +1,30 @@
+.brand-entry:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  touch-action: none;
+  color: var(--ink);
+  font-size: clamp(15px, 1.4vw, 19px);
+  letter-spacing: .12em;
+  background:
+    radial-gradient(ellipse at 80% 37%, var(--pink-light), transparent 52%),
+    radial-gradient(ellipse at 15% 85%, var(--cyan-light), transparent 45%),
+    linear-gradient(174deg, var(--sky-top), var(--sky-mid) 44%, var(--sky-bottom));
+  transition: opacity 320ms ease-out;
+}
+.brand-entry.leaving { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-entry:not([hidden]) { transition-duration: 90ms !important; }
+}
+
+/* First paint beneath the cover is fully opaque. Keep the SVG's layout box. */
+.brand-entry:not([hidden]):not(.leaving) + main .brand-canvas,
+.brand-entry[data-ready] + main .brand-canvas { transition: none !important; }
+/* Match the perspective camera's fixed vertical FOV, including narrow screens. */
+.brand-poster { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: auto; height: 100%; pointer-events: none; }
+.brand-stage:has(.brand-poster) .brand-fallback { visibility: hidden; }
+.brand-stage.is-3d-ready .brand-poster { opacity: 0; transition: opacity 450ms ease; }
+.brand-stage .brand-fallback { transition: filter 1100ms ease, opacity 450ms ease; }
+.brand-entry:not([hidden]) + main .brand-fallback { transition: none !important; }
