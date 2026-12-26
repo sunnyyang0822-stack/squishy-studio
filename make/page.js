@@ -1,19 +1,23 @@
 import { createMaker } from './controller.mjs';
 import { coreNames, shellNames, thicknessNames, styles, readLocation, writeLocation } from './recipe.mjs';
 import { orbColors, colorNames } from '../detail/orb-colors.mjs';
-import { createCoreScene, createFinishedScene, finishedSupport } from './providers.js';
+import { createCoreScene, createFinishedScene, finishedSupport, audioProvider, worksProvider } from './providers.js';
 import { createSamples } from './samples-adapter.js';
 
 const $ = selector => document.querySelector(selector);
 const events = new AbortController();
 const on = (el, type, fn) => el.addEventListener(type, fn, { signal: events.signal });
-let maker, lastStep, started = false, auto = true;
+let maker, lastStep, started = false;
+const audio = audioProvider?.({ muted: true });
 function chooseShell(id) {
+  const { draft, step } = maker.getState();
+  if (step !== 'shell') return;
   samples.choose();
-  void maker.select('shellMaterial', id).then(() => samples.update(maker.getState().draft));
+  if (draft.shellMaterial === id) void samples.update(draft);
+  else void maker.select('shellMaterial', id);
 }
-const core = createCoreScene($('.toy-mount'), { onUnavailable: () => maker?.unavailable() });
-const samples = createSamples($('.samples-mount'), { onSelect: chooseShell, onUnavailable: () => maker?.unavailable() });
+const core = createCoreScene($('.toy-mount'), { onUnavailable: () => maker?.unavailable('core') });
+const samples = createSamples($('.samples-mount'), { onSelect: chooseShell, onUnavailable: () => maker?.unavailable('samples') });
 for (const [selector, group, names, colors] of [
   ['.core-materials', 'coreMaterial', coreNames],
   ['.core-colors', 'coreColor', colorNames, true],
@@ -42,17 +46,31 @@ function render(state) {
   const style = styles.find(style => style.id === recipe.styleId);
   document.title = `制作${style.name}｜Squishy Studio`;
   $('.toy-area').setAttribute('aria-label', style.name);
+  if (state.workId != null && status !== 'ready') { document.title = '打开作品｜Squishy Studio'; $('.toy-area').setAttribute('aria-label', '作品'); }
   const collectionUrl = writeLocation(new URL('/collections/', location.href), { draft, step: 'core' });
   if (recipe.styleId !== 'orb') collectionUrl.hash = 'style-' + recipe.styleId;
   $('.detail-back').href = collectionUrl.pathname + collectionUrl.search + collectionUrl.hash;
   $('.step-panel').dataset.step = step;
-  $('.maker-title').textContent = titles[step];
+  $('.maker-title').textContent = state.workId != null && status !== 'ready' ? '打开作品' : titles[step];
   $('.toy-stage').hidden = step !== 'core';
   $('.toy-stage').dataset.state = status === 'error' ? 'error' : 'ready';
   $('.toy-stage').setAttribute('aria-busy', String(status === 'loading'));
   $('.sample-stage').hidden = !['shell', 'making'].includes(step);
   $('.sample-stage').dataset.composing = String(step === 'making');
-  $('.finished-stage').hidden = step !== 'play' || status === 'error';
+  const playing = step === 'play' && status === 'ready';
+  const product = $('.finished-stage');
+  product.hidden = !['making', 'play'].includes(step) || status === 'error';
+  product.inert = !playing;
+  $('.sample-stage').inert = step !== 'shell';
+  $('.skip-composition').hidden = !state.composing;
+  $('.making-settings p').hidden = status === 'error';
+  $('.product-audio').hidden = !playing || !audio;
+  $('.work-actions').hidden = !playing || !worksProvider;
+  $('.save-work').disabled = ['saving', 'saved'].includes(state.saveStatus);
+  $('.save-work').textContent = ({ saving: '保存中', saved: '已保存', failed: '重试保存' })[state.saveStatus] || '保存作品';
+  $('.save-result').textContent = state.saveStatus === 'failed' ? '保存失败，仍可继续试捏。' : '';
+  $('.recipe-caption').hidden = !playing;
+  $('.restore-product').hidden = !playing;
   for (const id of ['core', 'shell', 'making', 'play']) $(`.${id}-settings`).hidden = step !== id;
   const thick = $('.thickness-group');
   if (recipe.shellMaterial !== 'wax' && thick.contains(document.activeElement)) document.activeElement.blur();
@@ -71,15 +89,13 @@ function render(state) {
   }
   $('.support-message').hidden = step !== 'shell' || support.supported;
   $('.support-message').textContent = support.reason || '';
-  $('.maker-error').hidden = !error;
+  $('.maker-error').hidden = !error || error === support.reason;
   $('.maker-error').textContent = error;
-  $('.preview-error').hidden = status !== 'error';
-  $('.preview-error').textContent = status === 'error' ? error : '';
   $('.maker-retry').hidden = status !== 'error';
   $('.maker-next').hidden = !['core', 'shell'].includes(step);
   $('.maker-next').textContent = step === 'core' ? '选壳片' : '合成捏捏';
   $('.maker-next').disabled = status !== 'ready' || step === 'shell' && !support.supported;
-  $('.maker-back').hidden = step === 'core';
+  $('.maker-back').hidden = step === 'core' || state.workId != null && !playing;
   $('.maker-back').textContent = ['play', 'making'].includes(step) ? '返回修改' : '上一步';
   $('.restore-product').disabled = status !== 'ready' || state.restoring;
   $('.restore-product').textContent = state.restoring ? '恢复中' : '恢复成品';
@@ -90,8 +106,8 @@ function render(state) {
   history.replaceState({ maker: true }, '', writeLocation(location.href, state));
 }
 maker = createMaker({
-  core, samples, initial, support: finishedSupport,
-  createFinished: () => createFinishedScene($('.finished-mount'), { onUnavailable: () => maker?.unavailable() }),
+  core, samples, initial, audio, works: worksProvider, support: finishedSupport,
+  createFinished: options => createFinishedScene($('.finished-mount'), options),
   onChange: render,
 });
 function navigate(fn) {
@@ -105,13 +121,24 @@ on($('.maker-back'), 'click', () => navigate(() => maker.back()));
 on($('.maker-retry'), 'click', () => void maker.retry());
 on($('.restore-product'), 'click', () => void maker.restore());
 for (const button of document.querySelectorAll('[data-shell]')) on(button, 'click', () => chooseShell(button.dataset.shell));
-on($('.rotate-left'), 'click', () => samples.rotate(-1));
-on($('.rotate-right'), 'click', () => samples.rotate(1));
-on($('.auto-rotate'), 'click', () => {
-  auto = !auto; samples.setAuto(auto);
-  $('.auto-rotate').setAttribute('aria-pressed', String(auto)); $('.auto-rotate').textContent = auto ? '自动转动' : '转动已停';
+on($('.skip-composition'), 'click', () => maker.skip());
+on($('.save-work'), 'click', () => void maker.save());
+on($('.product-audio input'), 'input', event => audio?.setVolume(event.target.valueAsNumber / 100));
+on($('.sound-toggle'), 'click', async event => {
+  const button = event.currentTarget;
+  const enable = button.getAttribute('aria-pressed') !== 'true';
+  button.disabled = true;
+  try {
+    if (enable) await audio.unlock();
+    audio.setMuted(!enable);
+    button.setAttribute('aria-pressed', String(enable));
+    button.textContent = enable ? '静音' : '开启声音';
+  } catch { button.textContent = '重试开启声音'; }
+  finally { button.disabled = false; }
 });
-on($('.skip-composition'), 'click', () => samples.completeComposition());
+on(document, 'visibilitychange', () => maker.setPaused(document.hidden));
+on(window, 'blur', () => maker.setPaused(true));
+on(window, 'focus', () => maker.setPaused(document.hidden));
 on(window, 'popstate', () => void maker.restoreLocation(readLocation(location.href)));
 on(window, 'pagehide', () => { maker.dispose(); events.abort(); });
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });

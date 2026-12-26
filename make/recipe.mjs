@@ -8,6 +8,18 @@ export const shellNames = Object.freeze({ wax: '蜡皮', polish: '指甲油' });
 export const thicknessNames = Object.freeze({ thin: '薄', medium: '中', thick: '厚' });
 export const defaultRecipe = Object.freeze({ styleId: 'orb', coreMaterial: 'clay', coreColor: 'rose', shellMaterial: 'wax', shellColor: 'rose', waxThickness: 'medium' });
 export const feelFor = material => material === 'butter' ? 'slow-rebound' : Object.hasOwn(coreNames, material) ? material : 'clay';
+// A restored work must already be a complete recipe. Never repair a saved
+// unknown style or color by substituting a valid default.
+export function isRecipe(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  if (!Object.keys(defaultRecipe).every(key => Object.hasOwn(value, key))) return false;
+  const { styleId, coreMaterial, coreColor, shellMaterial, shellColor, waxThickness } = value;
+  return styles.some(style => style.id === styleId)
+    && typeof coreMaterial === 'string' && Object.hasOwn(coreNames, coreMaterial)
+    && [coreColor, shellColor].every(id => typeof id === 'string' && Object.hasOwn(colorNames, id))
+    && (shellMaterial === 'polish' && waxThickness === null
+      || shellMaterial === 'wax' && typeof waxThickness === 'string' && Object.hasOwn(thicknessNames, waxThickness));
+}
 const own = (set, value, fallback) => Object.hasOwn(set, value) ? value : fallback;
 export function normalizeDraft(input = {}) {
   const selectedStyle = styles.find(style => style.id === (input.styleId || input.style));
@@ -31,14 +43,19 @@ export function effectiveRecipe(draft) {
 }
 export function readLocation(url) {
   const params = new URL(url).searchParams;
+  if (params.has('work')) return { step: 'play', workId: params.get('work') };
   const draft = normalizeDraft(Object.fromEntries(params));
   // A transition cannot be resumed from an unfinished animation on reload.
   const requestedStep = params.get('step');
   const step = requestedStep === 'making' ? 'shell' : ['core', 'shell', 'play'].includes(requestedStep) ? requestedStep : 'core';
   return { draft, step };
 }
-export function writeLocation(url, { draft, step }) {
+export function writeLocation(url, { draft, step, workId }) {
   const target = new URL(url);
+  if (step === 'play' && workId != null) {
+    target.search = new URLSearchParams({ work: workId });
+    return target;
+  }
   target.search = new URLSearchParams({
     style: draft.styleId, step,
     coreMaterial: draft.coreMaterial, coreColor: draft.coreColor,

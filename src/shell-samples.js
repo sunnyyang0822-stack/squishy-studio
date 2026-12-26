@@ -26,7 +26,7 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
   const pigments = {}, heights = {};
   for (const [i, id] of ['wax', 'polish'].entries()) {
     const mesh = new THREE.Mesh(createShellSampleGeometry(id === 'wax' ? .028 : .008), materials[id]);
-    mesh.position.x = i === 0 ? -1.16 : 1.16; mesh.rotation.set(-.15, i === 0 ? -.42 : .42, 0);
+    mesh.name = id; mesh.position.x = i === 0 ? -1.16 : 1.16; mesh.rotation.set(-.32, i === 0 ? -.84 : .68, 0);
     scene.add(mesh); samples[id] = mesh;
     const buffer = new Float32Array(mesh.geometry.attributes.position.array.length);
     mesh.geometry.setAttribute('color', new THREE.BufferAttribute(buffer, 3));
@@ -36,8 +36,8 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
   const canvas = renderer.domElement; canvas.className = 'shell-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   mount.replaceChildren(canvas);
-  let active = false, disposed = false, frame = 0, last = 0, width = 0, height = 0, selected = 'wax', chosen = false, auto = true;
-  let composition, pointer, thickness = 'medium';
+  let active = false, disposed = false, frame = 0, last = 0, width = 0, height = 0, selected = 'wax', chosen = false;
+  let initialized = false, composition, pointer, thickness = 'medium';
   const events = new AbortController(), motion = matchMedia('(prefers-reduced-motion: reduce)');
   function resize() {
     const box = mount.getBoundingClientRect();
@@ -52,26 +52,27 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
     if (!active || disposed || document.hidden) { last = 0; return; }
     resize(); if (!width || !height) return;
     const dt = last ? Math.min(.05, (time - last) / 1000) : 0; last = time;
-    const rotating = auto && !motion.matches && !pointer && !composition;
+    const rotating = !motion.matches && !pointer && !composition;
     let coloring = false;
     for (const [id, pigment] of Object.entries(pigments)) {
       const colorStep = pigment.step(dt);
       if (colorStep.changed) samples[id].geometry.attributes.color.needsUpdate = true;
       coloring ||= colorStep.needsFrame;
     }
-    if (rotating) for (const mesh of Object.values(samples)) mesh.rotation.y += dt * .16;
+    if (rotating) for (const mesh of Object.values(samples)) rotate(mesh, dt * .16, 0);
     if (composition) {
       composition.elapsed += dt;
       const progress = motion.matches ? 1 : Math.min(1, composition.elapsed / .65);
       const blend = 1 - (1 - progress) ** 3;
       samples[selected].position.x = composition.from * (1 - blend);
-      samples[selected].rotation.y = composition.yaw * (1 - blend);
+      samples[selected].quaternion.slerpQuaternions(composition.pose, composition.front, blend);
       const other = samples[selected === 'wax' ? 'polish' : 'wax']; other.scale.setScalar(1 - blend * .3);
       if (progress === 1) { const finish = composition.finish; composition = undefined; finish(); }
     }
     renderer.render(scene, camera);
     mount.dataset.renderCount = String(Number(mount.dataset.renderCount || 0) + 1);
-    mount.dataset.yaw = String(samples[selected].rotation.y);
+    mount.dataset.yaw = samples[selected].quaternion.toArray().join(',');
+    mount.dataset.pose = samples[selected].quaternion.toArray().join(',');
     if (rotating || composition || coloring) invalidate();
   }
   function invalidate() { if (!frame && active && !disposed && !document.hidden) frame = requestAnimationFrame(draw); }
@@ -87,28 +88,69 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
     materials.wax.thickness = thicknesses[thickness];
     for (const [id, material] of Object.entries(materials)) {
       pigments[id].select(new THREE.Color(color(draft.shellColors[id])).toArray(), heights[id]);
+      // Reopening a recipe starts at its actual colors. Later edits animate.
+      if (!initialized) pigments[id].step(1);
       material.color.setScalar(chosen && id !== selected ? .52 : 1);
       samples[id].position.z = chosen && id !== selected ? -.3 : 0;
     }
+    initialized = true;
     mount.dataset.selected = selected; mount.dataset.thickness = thickness;
     mount.dataset.waxColor = draft.shellColors.wax; mount.dataset.polishColor = draft.shellColors.polish;
     invalidate();
   }
   const on = (target, type, fn) => target.addEventListener(type, fn, { signal: events.signal });
+  // Same screen axes, signed deltas and quaternion order as the orb host.
+  const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+  const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+  const turn = new THREE.Quaternion(), ray = new THREE.Raycaster();
+  function rotate(mesh, dx, dy) {
+    mesh.quaternion.premultiply(turn.setFromAxisAngle(up, dx));
+    mesh.quaternion.premultiply(turn.setFromAxisAngle(right, dy));
+  }
+  function hit(event) {
+    const box = canvas.getBoundingClientRect();
+    ray.setFromCamera({ x: (event.clientX - box.x) * 2 / box.width - 1,
+      y: 1 - (event.clientY - box.y) * 2 / box.height }, camera);
+    return ray.intersectObjects(Object.values(samples), false)[0]?.object.name;
+  }
   on(canvas, 'pointerdown', event => {
     event.stopPropagation();
-    if (event.button !== 0 || pointer || composition) return;
-    const box = canvas.getBoundingClientRect(), id = event.clientX < box.x + box.width / 2 ? 'wax' : 'polish';
-    chosen = true; selected = id; onSelect(id);
-    pointer = { id: event.pointerId, start: event.clientX, last: event.clientX };
+    if (!active || event.button !== 0 || !event.isPrimary || pointer || composition) return;
+    const id = hit(event);
+    pointer = { id: event.pointerId, hit: id, mesh: samples[id || selected], x: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
   });
   on(canvas, 'pointermove', event => {
-    if (pointer?.id !== event.pointerId) return;
-    samples[selected].rotation.y += (event.clientX - pointer.last) * .012; pointer.last = event.clientX; invalidate();
+    if (pointer?.id !== event.pointerId || pointer.scroll) return;
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    if (!pointer.drag) {
+      if (Math.hypot(dx, dy) < (event.pointerType === 'touch' ? 7 : 3)) return;
+      if (event.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) { pointer.scroll = true; return; }
+      pointer.drag = true;
+    }
+    rotate(pointer.mesh, dx / Math.max(1, innerWidth) * Math.PI * 2, dy / Math.max(1, innerHeight) * Math.PI * 2);
+    pointer.x = event.clientX; pointer.y = event.clientY; invalidate();
   });
-  function end() { if (pointer && canvas.hasPointerCapture(pointer.id)) canvas.releasePointerCapture(pointer.id); pointer = undefined; last = 0; invalidate(); }
-  on(canvas, 'pointerup', end); on(canvas, 'pointercancel', end); on(canvas, 'lostpointercapture', () => { pointer = undefined; });
+  function end() {
+    const id = pointer?.id; pointer = undefined;
+    if (id != null && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    last = 0; invalidate();
+  }
+  on(canvas, 'pointerup', event => {
+    if (pointer?.id !== event.pointerId) return;
+    const choice = !pointer.drag && !pointer.scroll && pointer.hit && hit(event) === pointer.hit
+      && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < 7 && pointer.hit;
+    end();
+    if (choice) onSelect(choice);
+  });
+  for (const type of ['pointercancel', 'lostpointercapture']) on(canvas, type, event => {
+    if (pointer?.id === event.pointerId) end();
+  });
+  on(mount, 'keydown', event => {
+    const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!delta || !active || composition) return;
+    event.preventDefault(); rotate(samples[selected], delta[0] * .32, delta[1] * .32); invalidate();
+  });
   on(window, 'blur', end);
   on(document, 'visibilitychange', () => { end(); last = 0; if (document.hidden) { settleComposition(); cancelAnimationFrame(frame); frame = 0; } else invalidate(); });
   on(motion, 'change', () => { for (const pigment of Object.values(pigments)) pigment.setReducedMotion(motion.matches); last = 0; invalidate(); });
@@ -124,8 +166,6 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
   return {
     update,
     choose() { chosen = true; },
-    rotate(direction) { samples[selected].rotation.y += direction * .32; invalidate(); },
-    setAuto(value) { auto = value; invalidate(); },
     setActive(value) {
       active = value; last = 0;
       if (!value) { end(); settleComposition(); cancelAnimationFrame(frame); frame = 0; } else invalidate();
@@ -137,7 +177,7 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
         const finish = () => { signal.removeEventListener('abort', abort); resolve(); };
         const abort = () => { composition = undefined; signal.removeEventListener('abort', abort); resetPositions(); reject(new DOMException('Aborted', 'AbortError')); };
         signal.addEventListener('abort', abort, { once: true });
-        composition = { elapsed: 0, from: samples[selected].position.x, yaw: samples[selected].rotation.y, finish };
+        composition = { elapsed: 0, from: samples[selected].position.x, pose: samples[selected].quaternion.clone(), front: new THREE.Quaternion(), finish };
         invalidate();
       });
     },

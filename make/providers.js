@@ -10,13 +10,28 @@ function existingScene(mount, { mode, onUnavailable }) {
     if (disposed || signal.aborted) throw new DOMException('Aborted', 'AbortError');
     const feelId = feelFor(recipe.coreMaterial);
     const config = { ...recipe, presetId: feelId, feelId, appearanceId: feelId === 'slow-rebound' ? 'full-matte' : 'matte',
-      mode, color: mode === 'core' ? recipe.coreColor : recipe.shellColor,
+      mode, waxCollection: false, color: mode === 'core' ? recipe.coreColor : recipe.shellColor,
       // No shell is even allocated during the core trial.
       ...(mode === 'core' ? { shellMaterial: null, waxThickness: null } : {}),
       recipeKey: JSON.stringify(mode === 'core' ? [recipe.styleId, recipe.coreMaterial, recipe.coreColor] : recipe) };
     const next = await renderer.prepare(config, { signal });
     if (disposed || signal.aborted) { next.dispose(); throw new DOMException('Aborted', 'AbortError'); }
-    next.commit(); handle?.dispose(); handle = next;
+    try { next.commit(); } catch (error) { next.dispose(); throw error; }
+    handle?.dispose(); handle = next;
+    if (mode === 'finished' && !mount.dataset.renderCount) {
+      // The baseline host increments this attribute only after renderer.render.
+      // B's initialize() supplies the same boundary directly after integration.
+      await new Promise((resolve, reject) => {
+        const observer = new MutationObserver(() => { if (mount.dataset.renderCount) done(); });
+        const abort = () => done(new DOMException('Aborted', 'AbortError'));
+        function done(error) {
+          observer.disconnect(); signal.removeEventListener('abort', abort);
+          if (error) reject(error); else resolve();
+        }
+        observer.observe(mount, { attributes: true, attributeFilter: ['data-render-count'] });
+        if (signal.aborted) abort(); else signal.addEventListener('abort', abort, { once: true });
+      });
+    }
   };
   return { initialize: update, update,
     restore() { renderer.restore(); },
@@ -39,7 +54,7 @@ export function createCoreScene(mount, options) {
   };
 }
 export function createFinishedScene(mount, options) {
-  const scene = existingScene(mount, { ...options, mode: 'shell' });
+  const scene = existingScene(mount, { ...options, mode: 'finished' });
   const update = async (recipe, context) => {
     const support = finishedSupport(recipe);
     if (!support.supported) throw Object.assign(new Error(support.reason), { code: 'UNSUPPORTED' });

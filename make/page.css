@@ -4,6 +4,16 @@
 .v1-maker .toy-area { position:relative; min-height:0; }
 .v1-maker .toy-stage, .sample-stage, .finished-stage { position:relative; width:100%; height:100%; min-height:230px; flex:1; }
 .sample-stage { isolation:isolate; }
+.finished-stage[inert] { position:absolute; inset:0; visibility:hidden; pointer-events:none; }
+.finished-mount canvas { display:block; width:100%; height:100%; }
+.samples-mount:focus-visible { outline:2px solid var(--detail-accent); outline-offset:-3px; border-radius:18px; }
+.product-audio, .work-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.product-audio input { flex:1; min-width:80px; height:44px; accent-color:var(--detail-accent); }
+.product-audio button, .work-actions button, .work-actions a { min-height:44px; padding:10px 14px; border:1px solid var(--detail-border); border-radius:14px; background:transparent; font-size:14px; }
+.work-actions small, .save-result { flex-basis:100%; font-size:13px; margin:0; color:var(--subtle); }
+.save-result:empty { display:none; }
+.step-panel[data-step=play] .maker-back, .step-panel[data-step=making] .maker-back { background:var(--detail-choice); border-color:var(--detail-border); }
+.v1-maker .restore-product { background:var(--detail-accent); color:var(--detail-panel); }
 .samples-mount, .finished-mount { position:absolute; inset:0; }
 .shell-canvas { display:block; width:100%; height:100%; touch-action:pan-y; cursor:grab; }
 .shell-canvas:active { cursor:grabbing; }
@@ -18,17 +28,16 @@
 .core-settings, .shell-settings { display:flex; flex-direction:column; gap:24px; }
 .v1-maker .core-materials, .v1-maker .wax-thickness { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .sample-hint { color:var(--subtle); font-size:13px; margin:0; }
-.sample-tools { display:flex; gap:8px; }
-.sample-tools button, .skip-composition, .maker-retry { border:1px solid var(--detail-border); border-radius:12px; min-height:44px; padding:8px 12px; background:transparent; font-size:13px; }
-.sample-tools button { flex:1; }
-.sample-tools button[aria-pressed=true] { color:var(--detail-accent); border-color:var(--detail-accent); }
+
+.skip-composition, .maker-retry { border:1px solid var(--detail-border); border-radius:12px; min-height:44px; padding:8px 12px; background:transparent; font-size:13px; }
+
+
 .restore-product { min-height:48px; width:100%; padding:12px; border:1px solid var(--detail-accent); border-radius:16px; background:var(--detail-choice); color:var(--detail-accent); font-weight:600; }
 .play-settings, .making-settings { display:grid; gap:20px; }
 .recipe-caption { color:var(--subtle); line-height:1.8; margin:0; font-size:14px; }
 .support-message, .maker-error { margin:12px 0; font-size:13px; line-height:1.6; color:var(--subtle); }
 .maker-error { color:var(--ink); }
 .maker-retry { margin-bottom:12px; }
-.preview-error { position:absolute; top:35%; left:10%; right:10%; text-align:center; color:var(--subtle); line-height:1.7; }
 .v1-maker .step-navigation { margin-top:20px; }
 .maker-next { color:#fff!important; background:#a73977!important; }
 [data-theme=night] .maker-next { color:#352045!important; background:#f1bbde!important; }
@@ -53,8 +62,8 @@
   .v1-maker .step-navigation { margin-top:12px; padding-top:10px; }
   .sample-hint { display:none; }
   .sample-labels { bottom:0; padding:0 4%; }
-  .sample-tools button { min-height:44px; padding:4px; }
-  .sample-tools { gap:6px; }
+
+
 }
 @media(max-height:680px) and (max-width:760px) {
   .v1-maker .detail-topbar { padding-top:max(4px,env(safe-area-inset-top)); }

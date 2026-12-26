@@ -104,3 +104,58 @@ test('弧面壳片为独立闭合实体，三档真实厚度不同且无退化�
     assert.ok([...edges.values()].every(count => count === 2)); geometry.dispose();
   }
 });
+
+test('本机作品严格校验六字段，同配方重开销毁损伤，失败可重试且隔离晚到请求和声音', async () => {
+  const { createMaker } = await controllerModule;
+  const { finishedSupport } = await import('../make/capabilities.mjs');
+  const { defaultRecipe, readLocation } = await recipeModule;
+  const recipe = { ...defaultRecipe, styleId: 'cloud', coreMaterial: 'butter', coreColor: 'mint',
+    shellMaterial: 'polish', shellColor: 'sky', waxThickness: null };
+  for (const patch of [{ coreColor: 'invalid' }, { shellColor: ['sky'] }, { waxThickness: 'thick' }, { styleId: 'paw' }]) {
+    assert.equal(finishedSupport({ ...recipe, ...patch }).supported, false);
+  }
+  let release, fail = true, disposed = 0, stopped = 0;
+  const h = harness({ support: finishedSupport }), events = [], hooks = [];
+  const audio = { stop() { stopped++; }, handleEvent(e) { events.push(e); }, dispose() { disposed++; } };
+  const works = {
+    async openWork(id, { supports, onOpen }) {
+      if (id === 'slow') await new Promise(resolve => { release = resolve; });
+      if (id === 'missing') throw Object.assign(new Error(), { code: 'NOT_FOUND' });
+      const value = id === 'invalid' ? { ...recipe, shellMaterial: 'wax', waxThickness: 'thin' } : recipe;
+      const allowed = supports(value);
+      assert.equal(typeof allowed, 'boolean');
+      if (!allowed) throw Object.assign(new Error(), { code: 'UNPLAYABLE' });
+      return onOpen({ id, recipeVersion: 1, recipe: value });
+    },
+    async save(payload) {
+      assert.deepEqual(payload, { recipeVersion: 1, recipe });
+      if (fail) throw new Error('QUOTA');
+      return { id: 'new', ...payload };
+    },
+  };
+  const c = createMaker({ ...h, audio, works, initial: readLocation('http://localhost/make/?work=one'),
+    createFinished(options) { hooks.push(options); return h.createFinished(); } });
+  await c.load();
+  assert.deepEqual(h.scenes[0].recipe, recipe);
+  await c.save(); assert.equal(c.getState().saveStatus, 'failed');
+  assert.equal(c.getState().status, 'ready'); assert.equal(h.scenes[0].disposed, false);
+  await c.restore(); assert.deepEqual(h.calls.at(-1), { kind: 'restore', recipe });
+  fail = false; await c.save(); assert.equal(c.getState().saveStatus, 'saved');
+  const old = c.openWork('slow'); await c.openWork('one'); release(); await old;
+  assert.equal(h.scenes.length, 2); assert.equal(h.scenes[0].disposed, true);
+  assert.deepEqual(h.scenes[1].recipe, recipe); assert.equal(c.getState().workId, 'one');
+  hooks[0].onUnavailable(); hooks[0].onEvent('stale'); hooks[1].onEvent('active');
+  assert.equal(c.getState().status, 'ready');
+  const count = stopped;
+  c.setPaused(true); hooks[1].onEvent('background'); c.setPaused(false);
+  assert.ok(stopped > count);
+  await c.back(); hooks[1].onEvent('disposed'); assert.deepEqual(events, ['active']);
+  assert.ok(stopped > count + 1);
+  for (const id of ['invalid', 'missing']) {
+    await c.openWork(id); assert.equal(c.getState().status, 'error');
+    assert.match(c.getState().error, /不支持|找不到/); assert.equal(h.scenes.length, 2);
+  }
+  await c.openWork('one'); hooks.at(-1).onUnavailable(); assert.equal(c.getState().status, 'error');
+  await c.retry(); assert.deepEqual(h.scenes.at(-1).recipe, recipe);
+  c.dispose(); assert.equal(disposed, 1);
+});

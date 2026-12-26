@@ -30,6 +30,12 @@ test('首版七种制作入口与猫爪暂停，原八种模型登记及配方�
   for(const style of galleryStyles){
     const card=page.locator(`#style-${style.id}`);
     assert.equal(await card.getByRole('heading').innerText(),style.name);
+    assert.equal(await card.locator('a,button').count(),1);
+    const entry=card.getByRole('link',{name:new RegExp(style.name)});
+    assert.equal(await entry.locator('img').count(),1);
+    assert.doesNotMatch(await entry.innerText(), /开始制作|选择这款/);
+    assert.equal(await card.evaluate(el=>getComputedStyle(el).boxShadow),'none');
+    assert.equal(await card.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
     assert.equal(await card.locator('a').getAttribute('href'),galleryHref(style));
     assert.equal(await card.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
     assert.match(await card.locator('.style-state').innerText(),/可制作/);
@@ -114,7 +120,10 @@ test('五种尺寸昼夜大厅无溢出、入口44px；详情画布设置不重�
       await page.goto(base+'/collections/');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       for(const link of await page.locator('.style-entry').all()){
-        const box=await link.boundingBox();assert.ok(box.width>=44&&box.height>=44,JSON.stringify(box));
+        const art=await link.locator('.style-art').boundingBox();
+        const box=await link.boundingBox();
+        assert.ok(Math.abs(art.width/ art.height-.8)<.001&&Math.abs(art.width-box.width)<.1);
+        assert.ok(box.width>=44&&box.height>=44,JSON.stringify(box));
       }
       const link=page.locator('#style-star a');await link.scrollIntoViewIfNeeded();
       if(width===390){await Promise.all([page.waitForURL('**/make/**'),link.tap()])}

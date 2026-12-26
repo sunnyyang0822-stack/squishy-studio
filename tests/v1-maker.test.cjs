@@ -60,9 +60,10 @@ test('合集到成品：裸芯试捏、独立双壳片、各自配置、合成�
     await page.getByRole('button', { name: '指甲油', exact: true }).tap();
     assert.equal(await selected(page, 'shellColor', 'coral').isChecked(), true);
     await page.getByRole('button', { name: '蜡皮', exact: true }).tap();
-    await page.getByRole('button', { name: '壳片右转' }).tap();
+    assert.equal(await page.locator('.sample-tools,.rotate-left,.rotate-right,.auto-rotate').count(), 0);
+    await page.locator('.samples-mount').press('ArrowRight');
     const yaw = await page.locator('.samples-mount').getAttribute('data-yaw');
-    await page.getByRole('button', { name: '壳片左转' }).tap();
+    await page.locator('.samples-mount').press('ArrowLeft');
     await page.waitForFunction(value => document.querySelector('.samples-mount').dataset.yaw !== value, yaw);
     await shot(page, 'mobile-day-shell');
     await page.getByRole('button', { name: '合成捏捏', exact: true }).tap(); await waitPlay(page);
@@ -139,7 +140,7 @@ test('独立壳片自动慢转、手动拖动、连续换色厚度、减少动�
     });
     const yaw = await page.locator('.samples-mount').getAttribute('data-yaw'); await page.waitForTimeout(250);
     assert.notEqual(await page.locator('.samples-mount').getAttribute('data-yaw'), yaw);
-    await page.getByRole('button', { name: '自动转动', exact: true }).click(); await page.waitForTimeout(100);
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.waitForTimeout(100);
     const paused = await page.locator('.samples-mount').getAttribute('data-render-count'); await page.waitForTimeout(180);
     assert.equal(await page.locator('.samples-mount').getAttribute('data-render-count'), paused);
     const box = await canvas.boundingBox();
@@ -147,12 +148,12 @@ test('独立壳片自动慢转、手动拖动、连续换色厚度、减少动�
     await page.mouse.move(box.x + box.width * .4, box.y + box.height * .5, { steps: 6 }); await page.mouse.up();
     assert.equal(await page.getByRole('button', { name: '蜡皮', exact: true }).getAttribute('aria-pressed'), 'true');
     const y = await page.locator('.samples-mount').getAttribute('data-yaw');
-    await page.getByRole('button', { name: '壳片右转' }).click();
+    await page.locator('.samples-mount').press('ArrowRight');
     await page.waitForFunction(y => document.querySelector('.samples-mount').dataset.yaw !== y, y);
     await selected(page, 'waxThickness', 'thick').check(); await selected(page, 'shellColor', 'lavender').check();
     assert.equal(await canvas.evaluate(el => el === document.querySelector('.shell-canvas')), true);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.getByRole('button', { name: '转动已停', exact: true }).click(); await page.waitForTimeout(80);
+    await page.locator('.samples-mount').press('ArrowUp'); await page.waitForTimeout(80);
     const stopped = await page.locator('.samples-mount').getAttribute('data-render-count'); await page.waitForTimeout(180);
     assert.equal(await page.locator('.samples-mount').getAttribute('data-render-count'), stopped);
     await page.getByRole('button', { name: '上一步', exact: true }).click(); await waitCore(page);
@@ -226,15 +227,23 @@ test('手机原生触摸可旋转壳片，纵向滚动不被画布劫持', async
     const cdp = await context.newCDPSession(page);
     const box = await page.locator('.shell-canvas').boundingBox();
     const y = box.y + box.height * .5, x = box.x + box.width * .22;
+    const original = page.url();
+    const right = box.x + box.width * .75;
+    await page.touchscreen.tap(box.x + 3, box.y + 3);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: right, y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    assert.equal(page.url(), original);
     const yaw = await page.locator('.samples-mount').getAttribute('data-yaw');
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 45, y }] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForFunction(value => document.querySelector('.samples-mount').dataset.yaw !== value, yaw);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 45 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: right, y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: right, y: y - 45 }] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForFunction(() => scrollY > 0);
+    assert.equal(page.url(), original);
+    assert.equal(await selected(page, 'waxThickness', 'medium').isChecked(), true);
     assert.equal(await page.getByRole('button', { name: '合成捏捏', exact: true }).isVisible(), true);
   } finally { await context.close(); }
 });
@@ -266,4 +275,108 @@ test('桌面和手机昼夜、短屏横屏均可选配；键盘导航、触摸�
     } finally { await context.close(); }
   }
   if (out) writeFileSync(resolve(out, 'viewports.json'), JSON.stringify(reports, null, 2));
+});
+
+test('合成层等待可绘制首帧，跳过、取消、重试、保存失败与后台停音', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  try {
+    await page.route('**/make/samples-adapter.js', route => route.fulfill({ contentType: 'text/javascript', body: `
+      import { createSamples as actual } from './samples-adapter.js?base';
+      export function createSamples(...args) {
+        const samples = actual(...args);
+        let done;
+        return { ...samples, compose: ({signal}) => new Promise(resolve => {
+          done = resolve; signal.addEventListener('abort', resolve, { once: true });
+        }), completeComposition() { done(); } };
+      }` }));
+    await page.route('**/make/providers.js', route => route.fulfill({ contentType: 'text/javascript', body: `
+      export { createCoreScene, finishedSupport } from './providers.js?base';
+      window.calls = [];
+      export const audioProvider = ({ muted }) => ({
+        stop() { calls.push('stop'); }, dispose() { calls.push('dispose'); },
+        handleEvent(e) { calls.push(e); }, unlock() {}, setVolume() {}, setMuted() {}
+      });
+      export const worksProvider = {
+        async save(input) {
+          if (!window.tried) { window.tried = true; throw Error('quota'); }
+          return { id: 'one', ...input };
+        }
+      };
+      export function createFinishedScene(mount, hooks) {
+        const button = document.createElement('button');
+        button.textContent = '测试成品'; mount.append(button);
+        button.onclick = () => hooks.onEvent('press');
+        return {
+          supports: () => true,
+          initialize(recipe, { signal }) {
+            return new Promise((resolve, reject) => {
+              function draw() {
+                if (signal.aborted) return reject(Error('cancel'));
+                if (!mount.clientWidth || !mount.clientHeight) return requestAnimationFrame(draw);
+                window.frame = { resolve, reject, signal };
+              }
+              requestAnimationFrame(draw);
+            });
+          },
+          restore() {}, stopInput() {}, dispose() { button.remove(); window.frame = null; }
+        };
+      }` }));
+    await page.goto(base + '/make/?step=shell'); await waitSamples(page);
+    const start = async () => {
+      await page.locator('.maker-next').click();
+      await page.waitForFunction(() => !!window.frame);
+      assert.equal(await page.locator('.finished-stage').evaluate(el => el.inert && getComputedStyle(el).visibility === 'hidden'
+        && getComputedStyle(el).pointerEvents === 'none'), true);
+    };
+    await start();
+    await page.evaluate(() => { window.oldFrame = window.frame; });
+    await page.locator('.maker-back').click(); await waitSamples(page);
+    assert.equal(await page.evaluate(() => oldFrame.signal.aborted), true);
+    await start();
+    await page.evaluate(() => frame.reject(Error('first frame')));
+    await page.locator('.maker-retry').click();
+    await page.waitForFunction(() => !!window.frame);
+    await page.locator('.skip-composition').click();
+    assert.equal(await page.locator('.step-panel').getAttribute('data-step'), 'making');
+    await page.evaluate(() => frame.resolve());
+    const product = page.getByRole('button', { name: '测试成品' });
+    await product.click();
+    await page.locator('.save-work').click();
+    assert.match(await page.locator('.save-result').innerText(), /保存失败/);
+    assert.match(await page.locator('.work-actions').innerText(), /当前设备的浏览器/);
+    await product.click(); await page.locator('.save-work').click();
+    await page.getByRole('button', { name: '已保存' }).waitFor();
+    assert.equal(await page.evaluate(() => calls.filter(c => c === 'press').length), 2);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    assert.equal(await page.evaluate(() => calls.at(-1)), 'stop');
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')));
+    assert.equal(await page.evaluate(() => calls.at(-1)), 'dispose');
+  } finally { await page.close(); }
+});
+
+test('手机高 DPR 成品铺满宿主、中心和边缘可按，隐藏样片丢失上下文不影响成品', async () => {
+  for (const deviceScaleFactor of [2, 3]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor });
+    try {
+      await page.goto(base + '/make/?step=shell&waxThickness=thin'); await waitSamples(page);
+      await page.locator('.maker-next').tap(); await waitPlay(page);
+      const mount = page.locator('.finished-mount');
+      assert.deepEqual(await mount.boundingBox(), await mount.locator('canvas').boundingBox());
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.evaluate(() => document.querySelector('.shell-canvas').dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
+      assert.equal(await page.locator('.maker-error').isVisible(), false);
+      const client = await page.context().newCDPSession(page);
+      const box = await mount.locator('.orb-input').boundingBox();
+      for (const fraction of [.5, .85]) {
+        await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width * fraction, y: box.y + box.height / 2 }] });
+        await page.waitForFunction(() => document.querySelector('.finished-mount').thinWaxDiagnostics({ measure: false }).thinWax.active);
+        await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForFunction(() => !document.querySelector('.finished-mount').thinWaxDiagnostics({ measure: false }).thinWax.active);
+      }
+      await page.locator('.maker-back').tap(); await waitSamples(page);
+    } finally { await page.close(); }
+  }
 });
