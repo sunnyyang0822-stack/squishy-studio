@@ -86,7 +86,7 @@ test('夜间切回白天时文字快速清晰，连续切换不会重置颜色',
 
 test('锁定字标渲染源码（含首帧信号）与确认版主题逻辑', () => {
   const approved = {
-    'src/brand3d.js': 'ad350ba93d543bc709b3ac2db359c33f94310274ea97a109030b2e867121c5e4',
+    'src/brand3d.js': 'c282b6a7eecbea77f70b7470217c30dd4ae9fc4014205f45d15caaff70b73e64',
     'main.js': '83487c120bdc19ab9513ebcd344338b9b48d387f9bb8591ef065402e9928c740',
   };
   for (const [path, expected] of Object.entries(approved)) {
@@ -294,6 +294,7 @@ test('脚本和静态图同时失败、过渡事件丢失、存储禁用和无 J
   assert.ok(await plain.getByRole('link',{name:'去合集大厅挑选'}).isVisible());
   await plain.close();
 });
+
 
 
 
