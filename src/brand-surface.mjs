@@ -13,8 +13,9 @@ export function createLetterSurface(letter, feel, reducedMotion) {
   const key = (x, y) => `${Math.floor(x / cellSize)},${Math.floor(y / cellSize)}`;
   for (let i = 0; i < count; i++) {
     const j = i * 3;
+    radii[i] = thickness * .72;
     if (normal.array[j + 2] > .45) {
-      directions[j + 2] = 1; radii[i] = thickness * .72; active.push(i);
+      directions[j + 2] = 1; active.push(i);
       const cell = key(rest[j], rest[j + 1]);
       const list = cells.get(cell) || []; list.push(i); cells.set(cell, list);
     }
