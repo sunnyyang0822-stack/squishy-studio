@@ -1,0 +1,27 @@
+{
+  "browser": "159.0.4402.78",
+  "errors": [],
+  "pages": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "stats": "GPU 渲染总耗时 4609ms（含加载）\n名称检查：15 处全部放入牌面且字号 ≥ 10px\ncloud front 300×375px 1636.3ms 87362 tris 29 calls\nstar front 300×375px 179.3ms 82938 tris 30 calls\ncloud 白 200×250px 165.9ms 87362 tris 29 calls\ncloud 黑 200×250px 160.4ms 87362 tris 29 calls\ncloud 中灰 200×250px 161.4ms 87362 tris 29 calls\ncloud 大厅日间 200×250px 156.6ms 87362 tris 29 calls\ncloud 大厅夜间 200×250px 162.1ms 87362 tris 29 calls\ncloud 云朵 · 塑料高光与贴附 340×340px 148.4ms 81100 tris 25 calls\ncloud 云朵 · 吊牌与钢珠链 340×340px 132.5ms 84034 tris 21 calls\ncloud 云朵 · 上封口与贴纸 340×204px 131.1ms 77836 tris 18 calls\ncloud 云朵 · 下封口 340×153px 105.8ms 63948 tris 11 calls\nstar 五角星 · 塑料高光与贴附 340×340px 140.4ms 81466 tris 26 calls\nstar 五角星 · 吊牌与钢珠链 340×340px 141.7ms 79610 tris 22 calls\nstar 五角星 · 上封口与贴纸 340×204px 131.3ms 77178 tris 17 calls\nstar 五角星 · 下封口 340×153px 102.7ms 63802 tris 11 calls\ncloud 云朵 · 侧面 300×375px 162.5ms 87362 tris 29 calls\nstar 五角星 · 侧面 300×375px 152.1ms 82938 tris 30 calls\ncloud front 170×213px 165.2ms 87362 tris 29 calls\nstar front 170×213px 149.7ms 82938 tris 30 calls\ncloud front 170×213px 152.1ms 87362 tris 29 calls\nstar front 170×213px 154ms 82938 tris 30 calls"
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "stats": "GPU 渲染总耗时 3181ms（含加载）\n名称检查：15 处全部放入牌面且字号 ≥ 10px\ncloud front 600×750px 219ms 87362 tris 29 calls\nstar front 600×750px 184.9ms 82938 tris 30 calls\ncloud 白 400×500px 170.3ms 87362 tris 29 calls\ncloud 黑 400×500px 163.3ms 87362 tris 29 calls\ncloud 中灰 400×500px 157.6ms 87362 tris 29 calls\ncloud 大厅日间 400×500px 162.9ms 87362 tris 29 calls\ncloud 大厅夜间 400×500px 159.9ms 87362 tris 29 calls\ncloud 云朵 · 塑料高光与贴附 680×680px 145.4ms 81100 tris 25 calls\ncloud 云朵 · 吊牌与钢珠链 680×680px 133.7ms 84034 tris 21 calls\ncloud 云朵 · 上封口与贴纸 680×408px 131ms 77836 tris 18 calls\ncloud 云朵 · 下封口 680×306px 107.6ms 63948 tris 11 calls\nstar 五角星 · 塑料高光与贴附 680×680px 137.1ms 81466 tris 26 calls\nstar 五角星 · 吊牌与钢珠链 680×680px 135.8ms 79610 tris 22 calls\nstar 五角星 · 上封口与贴纸 680×408px 126.4ms 77178 tris 17 calls\nstar 五角星 · 下封口 680×306px 104.6ms 63802 tris 11 calls\ncloud 云朵 · 侧面 600×750px 155ms 87362 tris 29 calls\nstar 五角星 · 侧面 600×750px 152.7ms 82938 tris 30 calls\ncloud front 340×426px 156ms 87362 tris 29 calls\nstar front 340×426px 150.1ms 82938 tris 30 calls\ncloud front 340×426px 161.2ms 87362 tris 29 calls\nstar front 340×426px 149.3ms 82938 tris 30 calls"
+    },
+    {
+      "name": "small",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "stats": "GPU 渲染总耗时 3381ms（含加载）\n名称检查：15 处全部放入牌面且字号 ≥ 10px\ncloud front 600×750px 225.3ms 87362 tris 29 calls\nstar front 600×750px 182.4ms 82938 tris 30 calls\ncloud 白 400×500px 171.7ms 87362 tris 29 calls\ncloud 黑 400×500px 159.8ms 87362 tris 29 calls\ncloud 中灰 400×500px 159.3ms 87362 tris 29 calls\ncloud 大厅日间 400×500px 166.2ms 87362 tris 29 calls\ncloud 大厅夜间 400×500px 165.9ms 87362 tris 29 calls\ncloud 云朵 · 塑料高光与贴附 680×680px 155.2ms 81100 tris 25 calls\ncloud 云朵 · 吊牌与钢珠链 680×680px 142ms 84034 tris 21 calls\ncloud 云朵 · 上封口与贴纸 680×408px 144.3ms 77836 tris 18 calls\ncloud 云朵 · 下封口 680×306px 114.2ms 63948 tris 11 calls\nstar 五角星 · 塑料高光与贴附 680×680px 155.8ms 81466 tris 26 calls\nstar 五角星 · 吊牌与钢珠链 680×680px 151.9ms 79610 tris 22 calls\nstar 五角星 · 上封口与贴纸 680×408px 134.2ms 77178 tris 17 calls\nstar 五角星 · 下封口 680×306px 114.4ms 63802 tris 11 calls\ncloud 云朵 · 侧面 600×750px 167.2ms 87362 tris 29 calls\nstar 五角星 · 侧面 600×750px 166.2ms 82938 tris 30 calls\ncloud front 340×426px 174.3ms 87362 tris 29 calls\nstar front 340×426px 167ms 82938 tris 30 calls\ncloud front 340×426px 166.4ms 87362 tris 29 calls\nstar front 340×426px 177.9ms 82938 tris 30 calls"
+    }
+  ]
+}

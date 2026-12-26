@@ -1,4 +1,5 @@
 .style-hall { width: min(1120px, calc(100% - 56px)); margin-top: clamp(36px, 6vh, 64px); margin-bottom: 0; padding-bottom: max(60px, env(safe-area-inset-bottom)); }
+@font-face { font-family: "Squishy Pocket Ink"; src: url("/assets/fonts/squishy-pocket-ink.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 .hall-eyebrow { font-size: 11px; letter-spacing: .16em; color: var(--sample-muted); margin: 0 0 14px; }
 .style-hall h1 { margin-bottom: 14px; }
 .style-hall .hall-intro { margin-bottom: 10px; font-size: 20px; color: var(--sample-ink); }
@@ -11,6 +12,9 @@
 .style-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .style-art img[hidden], .style-art-fallback[hidden] { display: none; }
 .style-art-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--sample-muted); font-size: 13px; }
+.hall-package-art { overflow: visible; }
+.hall-package-canvas { width: 100%; height: 100%; display: block; }
+.hall-package-name { position: absolute; display: flex; align-items: center; justify-content: center; font-family: "Squishy Pocket Ink", "Squishy Tag Rounded", "Microsoft YaHei", sans-serif; font-weight: 700; line-height: 1; white-space: nowrap; pointer-events: none; color: #5a4052; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
 .style-card h2 { margin: 4px 0 8px; font-size: 19px; font-weight: 650; letter-spacing: .03em; }
 .style-card .style-state { font-size: 11px; color: var(--sample-muted); margin: 0 0 12px; }
 .style-entry { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; color: var(--sample-ink); font-size: 12px; text-decoration: none; border-top: 1px solid var(--entry-border); }
@@ -36,3 +40,4 @@
   .gallery-note { max-width: 300px; margin: 0 auto 26px; font-size: 12px; }
 }
 @media (max-width: 350px) { .style-grid { gap: 10px; } .style-card { padding: 12px 10px 8px; } .style-card h2 { font-size: 16px; } .style-entry { font-size: 11px; } .style-state { font-size: 10px; } }
+
