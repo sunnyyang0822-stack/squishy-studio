@@ -34,6 +34,7 @@ async function assertActualStyle(page, id) {
 }
 
 const scrollSamples = async page => {
+  await page.locator('.brand-entry').waitFor({ state: 'detached' });
   await page.evaluate(() => document.getElementById('samples').scrollIntoView({ block: 'start' }));
   await page.evaluate(() => document.fonts.ready);
 };

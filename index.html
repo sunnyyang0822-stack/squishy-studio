@@ -11,11 +11,77 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="/showcase.css" />
     <script src="main.js" defer></script>
-    <script src="assets/brand3d.js" defer></script>
+    <link rel="preload" href="assets/brand3d.js" as="script" />
+    <link rel="stylesheet" href="brand-entry.css" />
     <script src="/showcase.js" defer></script>
   </head>
   <body>
+    <div class="brand-entry" role="status" hidden>正在准备柔软的一刻</div>
     <main>
+    <script>
+      // Install before the first visible element. No JS means no overlay or inert content.
+      (() => {
+        const main = document.currentScript.parentElement;
+        const cover = document.querySelector('.brand-entry');
+        const waitLimit = 5000;
+        const events = new AbortController();
+        const block = event => event.preventDefault();
+        let exiting = false;
+        let cleanupTimer;
+        function finish() {
+          clearTimeout(cleanupTimer);
+          events.abort();
+          main.inert = false;
+          cover.remove();
+        }
+        function fallback() {
+          const stage = main.querySelector('.brand-stage');
+          if (!stage || stage.classList.contains('is-3d-ready')) return;
+          let current;
+          const refresh = () => {
+            const poster = new Image();
+            current = poster;
+            poster.alt = '';
+            poster.className = 'brand-poster';
+            poster.onload = () => {
+              if (current !== poster || stage.classList.contains('is-3d-ready')) return;
+              const previous = stage.querySelector('.brand-poster');
+              if (previous) previous.replaceWith(poster);
+              else stage.append(poster);
+            };
+            poster.src = '/assets/brand-' + (document.documentElement.dataset.theme === 'night' ? 'night' : 'day') + '.png';
+          };
+          const observer = new MutationObserver(refresh);
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          refresh();
+          stage.addEventListener('brand-ready', () => observer.disconnect(), { once: true });
+        }
+        function exit(ready) {
+          if (exiting) return;
+          exiting = true;
+          clearTimeout(deadline);
+          if (ready) cover.dataset.ready = '';
+          else fallback();
+          if (cover.hidden) return finish();
+          cover.addEventListener('transitionend', finish, { once: true });
+          cleanupTimer = setTimeout(finish, 450);
+          cover.classList.add('leaving');
+        }
+        const deadline = setTimeout(() => exit(false), waitLimit);
+        main.addEventListener('brand-ready', () => exit(true), { signal: events.signal });
+        main.addEventListener('brand-failed', () => exit(false), { signal: events.signal });
+        window.addEventListener('error', event => {
+          if (event.target.id === 'brand-script' || event.filename?.endsWith('/assets/brand3d.js')) exit(false);
+        }, { capture: true, signal: events.signal });
+        if (location.hash === '#samples') return;
+        cover.addEventListener('wheel', block, { passive: false, signal: events.signal });
+        window.addEventListener('keydown', event => {
+          if ([' ', 'ArrowDown', 'ArrowUp', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) block(event);
+        }, { signal: events.signal });
+        main.inert = true;
+        cover.hidden = false;
+      })();
+    </script>
     <div class="scene" aria-labelledby="page-title">
       <div class="ambient ambient-cyan" aria-hidden="true"></div>
       <div class="ambient ambient-pink" aria-hidden="true"></div>
@@ -56,6 +122,7 @@
         <div class="brand-stage" aria-hidden="true">
           <div class="brand-halo"></div>
           <canvas class="brand-canvas" aria-hidden="true"></canvas>
+          <button class="brand-restore" type="button" data-brand-restore hidden>恢复形状</button>
           <svg class="brand brand-fallback" viewBox="0 0 1100 490" xmlns="http://www.w3.org/2000/svg" role="presentation">
             <defs>
               <linearGradient id="face" x1="0" y1="0" x2="0.18" y2="1" objectBoundingBox="true">
@@ -134,5 +201,6 @@
       </div>
     </section>
     </main>
+    <script id="brand-script" async src="assets/brand3d.js"></script>
   </body>
 </html>

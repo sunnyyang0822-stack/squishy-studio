@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import fontData from '../assets/fredoka-typeface.json';
+import { installBrandInteraction } from './brand-interaction.mjs';
 
 const stage = document.querySelector('.brand-stage');
 const canvas = document.querySelector('.brand-canvas');
@@ -91,8 +92,10 @@ try {
   let start = performance.now();
   let frame = 0;
 
+  let presented = false;
   function resize() {
     const { width, height } = stage.getBoundingClientRect();
+    if (width < 1 || height < 1) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -110,6 +113,12 @@ try {
     fill.intensity = THREE.MathUtils.lerp(day.fillPower, night.fillPower, light);
     renderer.toneMappingExposure = THREE.MathUtils.lerp(day.exposure, night.exposure, light);
     renderer.render(scene, camera);
+    if (!presented && canvas.width && canvas.height && renderer.info.render.calls &&
+        !renderer.getContext().isContextLost()) {
+      presented = true;
+      stage.classList.add('is-3d-ready');
+      requestAnimationFrame(() => stage.dispatchEvent(new Event('brand-ready', { bubbles: true })));
+    }
   }
 
   function tick(now) {
@@ -131,7 +140,10 @@ try {
 
   new ResizeObserver(resize).observe(stage);
   resize();
-  stage.classList.add('is-3d-ready');
+  const restore = document.querySelector('[data-brand-restore]');
+  installBrandInteraction({ stage, canvas, title, camera, reducedMotion, render });
+  restore?.removeAttribute('hidden');
 } catch (error) {
+  stage.dispatchEvent(new Event('brand-failed', { bubbles: true }));
   console.error('3D 字标无法初始化，已显示备用字标。', error);
 }

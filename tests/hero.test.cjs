@@ -84,9 +84,9 @@ test('夜间切回白天时文字快速清晰，连续切换不会重置颜色',
   }
 });
 
-test('字标与主题逻辑保留用户确认的 5b5e8c7 版本', () => {
+test('锁定字标渲染源码（含首帧信号）与确认版主题逻辑', () => {
   const approved = {
-    'src/brand3d.js': '2cd86dc6938f0bd76fc5b7a4071c43924bbdaff35af0eadb635df7817e868e24',
+    'src/brand3d.js': 'c282b6a7eecbea77f70b7470217c30dd4ae9fc4014205f45d15caaff70b73e64',
     'main.js': '83487c120bdc19ab9513ebcd344338b9b48d387f9bb8591ef065402e9928c740',
   };
   for (const [path, expected] of Object.entries(approved)) {
@@ -99,6 +99,7 @@ test('昼夜开关显示云朵与星星，太阳连续变成月牙且反向操�
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(url);
   await page.locator('.brand-stage.is-3d-ready').waitFor();
+  await entered(page);
   const control = page.locator('.theme-toggle');
   const dayBox = await control.boundingBox();
   assert.equal(await page.locator('.theme-toggle__cloud').evaluate(el => getComputedStyle(el).opacity), '1');
@@ -153,6 +154,7 @@ test('手机和短屏仍能看到主体与切换控件', async () => {
 test('减少动态效果时仍能切换', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await page.goto(url);
+  await entered(page);
   await page.getByRole('button', { name: '切换到夜晚' }).focus();
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'night');
@@ -176,6 +178,125 @@ test('WebGL 不可用时保留可读的备用字标', async () => {
   await page.goto(url);
   assert.equal(await page.locator('.brand-stage').evaluate(el => el.classList.contains('is-3d-ready')), false);
   assert.equal(await page.locator('.brand-fallback').evaluate(el => getComputedStyle(el).opacity), '1');
+  await page.locator('.brand-entry').waitFor({ state: 'detached' });
+  await page.locator('.brand-poster').waitFor();
+  assert.ok(await page.locator('.brand-poster').evaluate(el => el.naturalWidth > 1000));
   assert.equal(await page.locator('h1').textContent(), 'Squishy Studio');
   await page.close();
 });
+
+const entered = page => page.locator('.brand-entry').waitFor({ state: 'detached' });
+test('零尺寸容器不会宣布首帧，恢复有效尺寸后只就绪一次', async () => {
+  const page = await browser.newPage({viewport:{width:844,height:390}});
+  await page.addInitScript(() => {
+    window.signals = 0;
+    document.addEventListener('brand-ready', () => window.signals++);
+    const original = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function () {
+      if (!window.sized && this.matches('.brand-stage')) return new DOMRect();
+      return original.call(this);
+    };
+  });
+  await page.goto(url);
+  assert.equal(await page.locator('.is-3d-ready').count(), 0);
+  assert.equal(await page.evaluate(()=>window.signals), 0);
+  assert.deepEqual(await page.locator('.brand-entry').boundingBox(),{x:0,y:0,width:844,height:390});
+  await page.evaluate(()=>{ window.sized=true; });
+  await page.setViewportSize({width:390,height:844});
+  await entered(page);
+  await page.setViewportSize({width:375,height:667});
+  await page.getByRole('button',{name:'切换到夜晚'}).click();
+  assert.equal(await page.evaluate(()=>window.signals), 1);
+  await page.close();
+});
+
+test('慢下载时先遮住夜间页面，首个有效绘制后淡出，暖缓存不设最低等待', async () => {
+  const page = await browser.newPage({ viewport: {width: 320, height: 568} });
+  await page.addInitScript(() => {
+    localStorage.setItem('squishy-studio-theme', 'night');
+    window.draws = 0;
+    const draw = WebGL2RenderingContext.prototype.drawArrays;
+    WebGL2RenderingContext.prototype.drawArrays = function (...args) {
+      window.draws++;
+      return draw.apply(this,args);
+    };
+    document.addEventListener('brand-ready', () => {
+      const opacity = selector => getComputedStyle(document.querySelector(selector)).opacity;
+      window.readyFrame = [window.draws, opacity('.brand-canvas'), opacity('.brand-fallback'),
+        document.querySelector('.brand-entry').classList.contains('leaving')];
+    });
+  });
+  let resume;
+  const gate = new Promise(resolve => { resume = resolve; });
+  await page.route('**/assets/brand3d.js', async route => { await gate; await route.continue(); });
+  await page.goto(url, {waitUntil:'domcontentloaded'});
+  const cover = page.getByRole('status');
+  assert.equal(await cover.innerText(), '正在准备柔软的一刻');
+  assert.deepEqual(await cover.boundingBox(), {x:0,y:0,width:320,height:568});
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'night');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.querySelector('main').inert && !document.activeElement.closest('main')),true);
+  const rect = await page.locator('.brand-stage').boundingBox();
+  resume();
+  await entered(page);
+  const [draws,...frame] = await page.evaluate(() => window.readyFrame);
+  assert.ok(draws>0);
+  assert.deepEqual(frame,['1','0',true]);
+  assert.deepEqual(await page.locator('.brand-stage').boundingBox(),rect);
+  await page.getByRole('button',{name:'切换到白天'}).click();
+  assert.equal(await page.locator('.brand-entry').count(),0);
+  await page.unrouteAll();
+  await page.reload();
+  await entered(page);
+  assert.deepEqual(await page.evaluate(() => window.readyFrame.slice(1)),frame);
+  await page.close();
+});
+
+test('主包超时后显示静态字标，迟到的首帧只在原位替换', async () => {
+  const page = await browser.newPage({ reducedMotion:'reduce' });
+  let resume;
+  const gate = new Promise(resolve => { resume=resolve; });
+  await page.route('**/assets/brand3d.js', async route => { await gate; await route.continue(); });
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.brand-entry').evaluate(el=>getComputedStyle(el).transitionDuration),'0.09s');
+  await entered(page);
+  await page.locator('.brand-poster').waitFor();
+  const rect = await page.locator('.brand-stage').boundingBox();
+  await page.getByRole('button',{name:'切换到夜晚'}).click();
+  await page.waitForFunction(()=>document.querySelector('.brand-poster')?.currentSrc.endsWith('brand-night.png'));
+  resume();
+  await page.locator('.is-3d-ready').waitFor();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.brand-canvas')).opacity==='1');
+  await page.locator('.brand-stage').dispatchEvent('brand-ready');
+  assert.equal(await page.locator('.brand-entry').count(),0);
+  assert.deepEqual(await page.locator('.brand-stage').boundingBox(),rect);
+  await page.close();
+});
+
+test('脚本和静态图同时失败、过渡事件丢失、存储禁用和无 JS 均能浏览',async()=>{
+  const page=await browser.newPage();
+  await page.addInitScript(()=>{
+    Object.defineProperty(window,'localStorage',{get(){throw Error('disabled')}});
+    document.addEventListener('transitionend',e=>e.stopImmediatePropagation(),true);
+  });
+  await page.route('**/assets/brand*',route=>route.abort());
+  await page.goto(url);
+  await entered(page);
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'day');
+  assert.ok(await page.locator('.brand-fallback').isVisible());
+  assert.equal(await page.locator('.brand-poster').count(),0);
+  await page.getByRole('button',{name:'切换到夜晚'}).click();
+  await page.close();
+  const plain=await browser.newPage({javaScriptEnabled:false});
+  await plain.goto(url);
+  assert.equal(await plain.locator('.brand-entry').isVisible(),false);
+  assert.ok(await plain.locator('.brand-fallback').isVisible());
+  assert.ok(await plain.getByRole('link',{name:'去合集大厅挑选'}).isVisible());
+  await plain.close();
+});
+
+
+
+
+
+
