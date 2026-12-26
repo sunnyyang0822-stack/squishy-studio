@@ -153,7 +153,7 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
   });
   on(window, 'blur', end);
   on(document, 'visibilitychange', () => { end(); last = 0; if (document.hidden) { settleComposition(); cancelAnimationFrame(frame); frame = 0; } else invalidate(); });
-  on(motion, 'change', () => { for (const pigment of Object.values(pigments)) pigment.setReducedMotion(motion.matches); last = 0; invalidate(); });
+  on(motion, 'change', () => { for (const pigment of Object.values(pigments)) pigment.setReducedMotion(motion.matches); last = 0; cancelAnimationFrame(frame); frame = 0; if (!motion.matches) invalidate(); });
   on(canvas, 'webglcontextlost', event => { event.preventDefault(); cancelAnimationFrame(frame); frame = 0; onUnavailable(); });
   const resizeObserver = new ResizeObserver(invalidate); resizeObserver.observe(mount);
   const applyTheme = () => {
@@ -189,3 +189,4 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
     },
   };
 }
+
