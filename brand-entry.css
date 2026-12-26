@@ -28,3 +28,7 @@
 .brand-stage.is-3d-ready .brand-poster { opacity: 0; transition: opacity 450ms ease; }
 .brand-stage .brand-fallback { transition: filter 1100ms ease, opacity 450ms ease; }
 .brand-entry:not([hidden]) + main .brand-fallback { transition: none !important; }
+.brand-restore { position: absolute; right: 2%; bottom: 2%; z-index: 3; min-width: 44px; min-height: 44px; padding: 9px 14px; border: 1px solid color-mix(in srgb, var(--control-border) 80%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--control-bg) 72%, transparent); color: var(--ink); font: inherit; cursor: pointer; backdrop-filter: blur(10px); }
+.brand-restore:focus-visible { outline: 3px solid var(--line); outline-offset: 3px; }
+.brand-stage:not(.is-3d-ready) .brand-restore { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .brand-restore { transition: none; } }

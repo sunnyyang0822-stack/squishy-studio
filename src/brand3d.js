@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import fontData from '../assets/fredoka-typeface.json';
+import { installBrandInteraction } from './brand-interaction.mjs';
 
 const stage = document.querySelector('.brand-stage');
 const canvas = document.querySelector('.brand-canvas');
@@ -139,6 +140,9 @@ try {
 
   new ResizeObserver(resize).observe(stage);
   resize();
+  const restore = document.querySelector('[data-brand-restore]');
+  installBrandInteraction({ stage, canvas, title, camera, reducedMotion, render });
+  restore?.removeAttribute('hidden');
 } catch (error) {
   stage.dispatchEvent(new Event('brand-failed', { bubbles: true }));
   console.error('3D 字标无法初始化，已显示备用字标。', error);
