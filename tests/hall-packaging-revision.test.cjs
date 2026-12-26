@@ -19,6 +19,7 @@ test('hall revision keeps the requested visual and access constraints', () => {
   assert.match(gallery, /href="\/squishy\/cloud\/\?style=cloud"/);
   assert.match(gallery, /href="\/squishy\/cloud\/\?style=star"/);
   assert.match(galleryScript, /placeName\(name, result\.quad/);
+  assert.match(readFileSync('collections/gallery.css', 'utf8'), /squishy-pocket-ink\.woff2/);
   assert.match(galleryScript, /minimum: 10/);
 });
 

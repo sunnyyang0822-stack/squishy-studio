@@ -6,7 +6,7 @@ const names = { cloud: '云朵', star: '五角星' };
 async function renderHallPackages() {
   const renderer = createPackageRenderer();
   try {
-    await document.fonts.load('700 16px "Squishy Tag Rounded"', '云朵五角星');
+    await document.fonts.load('400 16px "Squishy Pocket Ink"', '云朵五角星');
     for (const id of packageIds) {
       const art = document.querySelector(`[data-hall-package="${id}"]`);
       if (!art) continue;
@@ -32,3 +32,4 @@ renderHallPackages().catch(error => {
     art.querySelector('.style-art-fallback').hidden = false;
   }
 });
+

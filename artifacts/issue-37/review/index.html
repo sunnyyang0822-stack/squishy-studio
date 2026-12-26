@@ -67,7 +67,7 @@
     if (name.isConnected) placeName(name, result.quad, { color: result.nameColor });
     log.push(`${id} ${label || 'front'} ${result.stats.width}×${result.stats.height}px ${result.stats.ms}ms ${result.stats.triangles} tris ${result.stats.calls} calls`);
   }
-  await document.fonts.load('700 16px "Squishy Tag Rounded"', '云朵五角星');
+  await document.fonts.load('400 16px "Squishy Pocket Ink"', '云朵五角星');
   const t0 = performance.now();
   for (const figure of document.querySelectorAll('figure[data-id]')) await pack(figure, figure.dataset.id, +figure.dataset.w);
   for (const [bg, label] of [['bg-white', '白'], ['bg-black', '黑'], ['bg-gray', '中灰'], ['bg-day', '大厅日间'], ['bg-night', '大厅夜间']]) {
@@ -93,3 +93,4 @@
 </script>
 </body>
 </html>
+
