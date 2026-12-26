@@ -545,5 +545,10 @@ export function createWaxCollisionTree(geometry, { leafSize = 4, nearestGrid = f
 }
 
 export const smallThinWaxParameters = Object.freeze({ ...thinWaxParameters, seedCount: 260, maxFragments: 280, maxLocalFragments: 280 });
-export function createWaxShell(options, parameters) { return createVoronoiWax(options, parameters, createWaxCollisionTree); }
+export function createWaxShell(options, parameters) {
+  // Reuse the existing conservative distance bound without changing any
+  // physical preset or making other hosts opt into the extra grid storage.
+  const collisionOptions = options?.certifyClearance ? { ...parameters, shareClearance: true } : parameters;
+  return createVoronoiWax(options, collisionOptions, createWaxCollisionTree);
+}
 export function createThinWax(options = {}, parameters = options.fragmentSize === 'small' ? smallThinWaxParameters : thinWaxParameters) { return createWaxShell(options, parameters); }

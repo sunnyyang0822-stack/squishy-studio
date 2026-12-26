@@ -12,6 +12,8 @@
 
 ## A：稳定配方与生命周期
 
+2026-12-25 复核 #3 新增的首页、保存失败、存储提示和壳片直接转动决策。均不改变成品六字段或恢复语义。按 A 的 `8590938:docs/v1-making-handoff.md` 集成。加载时锁定已有和新建输入，忽略 commit 内同步绘制的提前通知，只有本次 restore 后的完整帧可就绪。取消后保留禁用状态，须重新 initialize/update 或 dispose。
+
 浏览器原生 ES 模块入口：`src/finished-scene.js`，无需新依赖或复制场景。
 
 ```js
@@ -61,7 +63,15 @@ scene.dispose();
 
 运动/裂纹事件含 `time`（rAF 单调时钟，秒）、`elapsed`（实际帧间隔，秒）、`active`、`restoring`。`displacement` 是该帧顶点到原始位置的距离变化最大值（模型单位），`speed=displacement/elapsed`。这是几何活动强度，不是压力传感器、能量或物理功；滑动可能同时产生局部按入和局部恢复，C 应结合 `active/restoring` 决定声音。显式恢复与自然回弹通过 `restoring` 区分。
 
-蜡 `exposure` 为真实已脱落分区数/总分区数，`exposureScope:'global-detached-panel-fraction'`；分区面积不同，**不是面积比例，也不是当前手指位置的局部露芯判定**。指甲油为 `null`，不以损伤顶点数伪装真实露芯面积。若 C 需要精确局部暴露/接触点归属，应另行对齐最小查询接口；本合同不授权用全局比例冒充手指正压到露芯。当前内芯没有独立可见断裂实现，因此不发明 `core-crack`。不按键盘/鼠标按住时长产生芯形变或裂声。
+蜡 `exposure` 为真实已脱落分区数/总分区数，`exposureScope:'global-detached-panel-fraction'`。分区面积不同，不能作为面积或局部覆盖率。指甲油为 `null`。
+
+### v1 兼容补充
+
+只在真实活动事件上读 `localExposure`，例如 `{ version: 1, type: 'core-deform', active: true, restoring: false, localExposure: true, exposure: 0.08888888888888889 }`。C 应严格判断布尔值，缺失或 null 均代表未知。完整样本见 [四次触屏输入](../artifacts/wax-product/touch-contact.json)。
+
+- 对已接受的触点，用同一相机射线查询当帧形变后的芯与壳。芯在前为 true，蜡片在前为 false，包括尚未移出视线的掉落碎片。仅代表该点的几何可见性，无法测量指腹面积、接触力或遮挡物是否仍附着。失去芯命中、距离近似相等、非活动、恢复等返回 null。
+- 指甲油在前且重心插值损伤低于着色器最小开孔阈值时为 false。其余可能出现 GPU discard 的点为 null，不猜测像素孔洞。没有膜遮挡且命中芯时为 true。
+- 成品关闭收集盘，碎片越界或到期回收，无落地碰撞信号。`shell-fracture` 仅表示脱离，不发落地或芯断裂事件。停止输入沿原取消路径，C 在切换、取消、销毁时按 A 生命周期停音，不依赖虚构的停止形变。
 
 壳裂/碎裂事件先于同帧芯活动事件。定时驻留仍由已确认蜡皮自身实现，只有实际损伤/脱落增加才通知；静止顶点不持续产生挤压事件。棉花糖松手冻结时不虚构恢复事件。消费端异常隔离，不使渲染循环中断。
 
@@ -79,6 +89,6 @@ scene.dispose();
 
 ## 共享文件与回滚
 
-唯一手改共享渲染文件为 `src/orb-preview.js`：增加可选真实事件观察器、渲染就绪通知、成品模式猫爪防护，以及隐藏/初始化时的全局旋转保护。其余新增模块与测试由 B 独占；`assets/orb-preview.js` 为该源码重新构建的产物。集成者先顺序合并本 PR，再由 A 接入页面提供者；不替 A 修改其 PR/Issue。
+共享文件 `src/orb-preview.js` 增加真实事件、就绪与输入保护。共享 `src/thin-wax.mjs` 仅为成品云朵慢回弹厚蜡复用已有保守距离下界，不能证明安全时仍精查。预设文件不变。B 不改 `src/thin-wax-panels.mjs`，圆球慢回弹薄蜡的 75ms 碎片穿芯依赖 A 的 0ac2d62，正常帧抽样通过不能解除该阻塞。由集成者与 #61、#63 顺序整合源码，再重新生成 `assets/orb-preview.js`，不得覆盖他人产物。
 
 回滚 B 对应提交并运行 `npm run build:orb` 即恢复旧共享宿主；A 若已接入应同时撤销提供者导入。没有数据/作品存储迁移。本 PR 仅关联 #3/#38/#41/#43/#53，不关闭这些 Issue，不自行合并。

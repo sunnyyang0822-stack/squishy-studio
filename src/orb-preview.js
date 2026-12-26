@@ -15,6 +15,7 @@ import { getPolishPreset } from './polish-shell.mjs';
 import { updateIndexedNormals } from './orb-normals.mjs';
 import { getWaxPreset } from './wax-presets.mjs';
 import { createSceneEvents } from './scene-events.mjs';
+import { contactExposure } from './contact-exposure.mjs';
 import { createWaxCollectionTray } from './wax-collection-tray.mjs';
 import { waxFallthroughPolicy } from './thin-wax-debris.mjs';
 
@@ -226,6 +227,7 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
     }
     const telemetry = createSceneEvents(restPositions, onSceneEvent);
     const shellState = () => shellVisible ? wax?.getState() || polish?.getState() : undefined;
+    const readContact = () => contactExposure(raycaster, mesh, wax?.group || polish?.group, activeConfig.shellMaterial);
     const current = { renderer, scene, environment, camera, events, telemetry, restSurface, surface, disposeWax, frame: 0, count: 0, lastTime: null, width: 0, height: 0 };
     let restorePose;
     let daylight = document.documentElement.dataset.theme !== 'night', colorLightingDirty = true;
@@ -379,9 +381,9 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
       try {
         renderer.render(scene, camera);
         if (onSceneEvent) {
-          if (!current.ready && (activeConfig.mode !== 'finished' || !restorePose)) { current.ready = true; telemetry.emit('scene-ready'); }
+          if (!current.ready && !current.awaitRestore && (activeConfig.mode !== 'finished' || !restorePose)) { current.ready = true; telemetry.emit('scene-ready'); }
           if (current.shellRestored) { current.shellRestored = false; telemetry.reset(geometry.attributes.position.array, shellState()); }
-          telemetry.sample(geometry.attributes.position.array, shellState(), { elapsed: dt, active: current.input.isActive(), restoring: restoringThisFrame, time: time / 1000, coreNeedsFrame: step.needsFrame || colorStep.needsFrame });
+          telemetry.sample(geometry.attributes.position.array, shellState(), { elapsed: dt, active: current.input.isActive(), restoring: restoringThisFrame, time: time / 1000, coreNeedsFrame: step.needsFrame || colorStep.needsFrame, readContact: activeConfig.observeContact ? readContact : undefined });
         }
         mount.dataset.renderCount = String(++current.count);
         if (needsFrame) invalidate();
@@ -461,7 +463,11 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
       coating.select(new THREE.Color(next.hex).toArray(), heights, { restart: restore });
       renderer.domElement.setAttribute('aria-label', `${next.name}${isSurface ? style.name : '圆球'}，${interactionLabel}`);
     };
-    current.restore = ({ preserveShell = false } = {}) => { if (!preserveShell) { wax?.reset(); polish?.reset(); current.shellRestored = true; } current.selectColor(selectedColor.id, { restore: true }); };
+    current.restore = ({ preserveShell = false } = {}) => {
+      if (!preserveShell) { wax?.reset(); polish?.reset(); current.shellRestored = true; }
+      current.selectColor(selectedColor.id, { restore: true });
+      current.awaitRestore = false;
+    };
     current.configure = config => {
       const supportedWaxCore = feelId === 'clay' || config.waxCollection === false && (feelId === 'marshmallow' || feelId === 'slow-rebound' && style.id === 'orb');
       const supportedThinCore = supportedWaxCore || config.waxCollection === false && feelId === 'slow-rebound' && style.id !== 'paw';
@@ -488,7 +494,13 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
       if (polish) { polish.group.visible = shellVisible && polishRecipe; polish.sync(); }
       if (waxRecipe && !wax) {
         const shellColor = orbColors.find(color => color.id === config.shellColor) || orbColors[0];
-        wax = getWaxPreset(thickRecipe ? 'thick-wax' : mediumRecipe ? 'medium-wax' : 'thin-wax').create({ styleId: style.id, feelId, geometry, restPositions, restNormals, color: shellColor.hex, reducedMotion: motionPreference.matches, collectionEnabled, compactPanels: thinRecipe && feelId === 'slow-rebound' && style.id === 'donut', cacheAttachedPanels: !mediumRecipe && style.id !== 'paw', fullSurfaceSupport: (feelId === 'marshmallow' || feelId === 'slow-rebound') && isSurface });
+        wax = getWaxPreset(thickRecipe ? 'thick-wax' : mediumRecipe ? 'medium-wax' : 'thin-wax').create({
+          styleId: style.id, feelId, geometry, restPositions, restNormals, color: shellColor.hex, reducedMotion: motionPreference.matches, collectionEnabled,
+          compactPanels: thinRecipe && feelId === 'slow-rebound' && style.id === 'donut',
+          cacheAttachedPanels: !mediumRecipe && style.id !== 'paw',
+          fullSurfaceSupport: (feelId === 'marshmallow' || feelId === 'slow-rebound') && isSurface,
+          certifyClearance: config.mode === 'finished' && thickRecipe && style.id === 'cloud' && feelId === 'slow-rebound',
+        });
         mesh.add(wax.group);
         pivot.updateMatrixWorld(true); wax.setWorldMatrix(mesh.matrixWorld);
       }
@@ -509,6 +521,8 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
       // Navigating a fixed thin-wax recipe never recolors or repairs its core.
       current.selectColor(waxRecipe || polishRecipe ? config.coreColor : config.color);
       current.ready = false;
+      current.awaitRestore = config.mode === 'finished';
+      if (current.awaitRestore) surface.disabled = true;
       telemetry.configure({ recipeKey, styleId: style.id, feelId, shellMaterial: config.shellMaterial, waxThickness: config.waxThickness }, geometry.attributes.position.array, shellState());
       mount.polishDiagnostics = () => ({ enabled: Boolean(polish && shellVisible), supported: polishRecipe, feelId, state: polish?.getState(), metrics: polish?.getMetrics(), surface: polish?.getSurfaceSnapshot(), corePositions: Array.from(geometry.attributes.position.array), coreRestPositions: Array.from(restPositions), coreColor: activeConfig.coreColor, shellColor: activeConfig.shellColor, resources: { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries } });
       current.diagnostics = ({ exhaustive = false, surface = false, measure = true, counters = false } = {}) => {

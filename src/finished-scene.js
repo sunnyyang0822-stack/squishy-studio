@@ -14,13 +14,18 @@ export function createFinishedScene(mount, { onUnavailable = () => {}, onEvent, 
     },
     onSceneEvent(event) {
       if (disposed) return;
-      if (event.type === 'scene-ready' && pending?.key === event.recipeKey) { const request = pending; request.resolve(); report('ready'); }
+      if (event.type === 'scene-ready') {
+        if (!pending?.awaitingRestore || pending.controller.signal.aborted || pending.key !== event.recipeKey) return;
+        pending.awaitingRestore = false;
+        pending.resolve(); report('ready');
+      } else if (status !== 'ready') return;
       onEvent?.(event);
     },
   });
   async function update(value, { signal } = {}) {
     if (disposed || signal?.aborted) throw abortError();
     const config = finishedConfig(value); // Reject before touching the live scene.
+    config.observeContact = typeof onEvent === 'function';
     const ownRevision = ++revision;
     pending?.controller.abort(); pending?.reject(abortError());
     const controller = new AbortController();
@@ -31,25 +36,34 @@ export function createFinishedScene(mount, { onUnavailable = () => {}, onEvent, 
     pending = { controller, resolve, reject, key: config.recipeKey };
     const abort = () => { controller.abort(); reject(abortError()); };
     signal?.addEventListener('abort', abort, { once: true });
-    renderer.stopInput(); report('loading');
+    renderer.stopInput();
+    mount.querySelector('.orb-input')?.setAttribute('disabled', '');
+    report('loading');
     let handle;
     try {
       handle = await renderer.prepare(config, { signal: controller.signal });
       if (disposed || controller.signal.aborted || ownRevision !== revision) throw abortError();
       recipe = Object.freeze({ ...config.recipe });
       handle.commit();
+      if (disposed || controller.signal.aborted || ownRevision !== revision) throw abortError();
       mount.querySelector('.orb-input')?.setAttribute('disabled', '');
       // Every initialize/open starts a complete product, even for the same
       // recipe as a previous, damaged scene. Updates never carry old damage.
+      pending.awaitingRestore = true;
       renderer.restore();
       await ready;
     } catch (error) {
-      if (!disposed && ownRevision === revision && error.name !== 'AbortError') report('failed', error);
-      else if (!disposed && ownRevision === revision) report('idle');
+      if (!disposed && ownRevision === revision && status !== 'failed') {
+        if (error.name === 'AbortError') report('idle');
+        else report('failed', error);
+      }
       throw error;
     } finally {
       handle?.dispose(); signal?.removeEventListener('abort', abort);
-      if (ownRevision === revision) { pending = undefined; mount.querySelector('.orb-input')?.removeAttribute('disabled'); }
+      if (ownRevision === revision) {
+        pending = undefined;
+        if (status === 'ready') mount.querySelector('.orb-input')?.removeAttribute('disabled');
+      }
     }
   }
   return {

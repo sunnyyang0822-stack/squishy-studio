@@ -10,11 +10,12 @@ export function createSceneEvents(rest, callback) {
     try { callback(Object.freeze({ version: 1, sequence: ++sequence, ...context, type, ...detail })); } catch { /* consumer owns error reporting */ }
   };
   return {
-    configure(value, positions, shell) { context = { ...value }; previous.set(positions); shellBefore = shell; },
-    sample(positions, shell, { elapsed, active, restoring, time, coreNeedsFrame = true }) {
+    configure(value, positions, shell) { context = { ...value }; previous.set(positions); shellBefore = shell; moving = false; },
+    sample(positions, shell, { elapsed, active, restoring, time, coreNeedsFrame = true, readContact }) {
       if (!enabled || disposed) return;
       let compression = 0, recovery = 0, movement = 0;
       for (let i = 0; i < rest.length; i += 3) {
+        if (previous[i] === positions[i] && previous[i + 1] === positions[i + 1] && previous[i + 2] === positions[i + 2]) continue;
         const before = Math.hypot(previous[i] - rest[i], previous[i + 1] - rest[i + 1], previous[i + 2] - rest[i + 2]);
         const after = Math.hypot(positions[i] - rest[i], positions[i + 1] - rest[i + 1], positions[i + 2] - rest[i + 2]);
         compression = Math.max(compression, after - before); recovery = Math.max(recovery, before - after);
@@ -22,7 +23,9 @@ export function createSceneEvents(rest, callback) {
       }
       previous.set(positions);
       const exposure = shell?.panels ? shell.detached / shell.panels : null;
-      const detail = { time, elapsed, exposure, exposureScope: 'global-detached-panel-fraction', active, restoring };
+      const localExposure = active && !restoring && (movement > 1e-7 || shell?.detached !== shellBefore?.detached ||
+        shell?.cracked !== shellBefore?.cracked || shell?.damagedVertices !== shellBefore?.damagedVertices) ? readContact?.() ?? null : null;
+      const detail = { time, elapsed, exposure, exposureScope: 'global-detached-panel-fraction', localExposure, active, restoring };
       if (shellBefore && shell) {
         const cracks = shell.cracked !== undefined ? shell.cracked - shellBefore.cracked : shell.damagedVertices - shellBefore.damagedVertices;
         if (cracks > 0) send('shell-crack', { ...detail, count: cracks, measure: shell.cracked !== undefined ? 'cracked-panels' : 'damaged-vertices' });

@@ -1,0 +1,154 @@
+{
+  "style": "cloud",
+  "core": "butter",
+  "thickness": "thick",
+  "device": "desktop",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "dpr": 1,
+  "actualPhone": false,
+  "browser": "159.0.4402.78",
+  "complete": true,
+  "bundleSha256": "d335c3d9543b5521a1a2a2d542ce97440bca0ba0a87a18f7da86d62835120063",
+  "contact": {
+    "face": 9146,
+    "point": [
+      0.3948861062526703,
+      0.05249119798342387,
+      0.6253834962844849
+    ],
+    "normal": [
+      0.18523301184177401,
+      0.1419664522012075,
+      0.9721959233283997
+    ],
+    "radialDot": 0.08059793194515077,
+    "score": 0.00003235797665159331,
+    "region": "lobe connection",
+    "x": 743.1639952585101,
+    "y": 428.94020580617706
+  },
+  "short": {
+    "elapsed": 222,
+    "detached": 0,
+    "gpuCoreError": 0
+  },
+  "frames": [
+    38.79999999999927,
+    55.5,
+    100,
+    105.60000000000036,
+    88.80000000000018,
+    94.5,
+    94.39999999999964,
+    150,
+    149.90000000000055,
+    144.39999999999964,
+    211.19999999999982,
+    150,
+    122.19999999999982,
+    161,
+    227.80000000000018,
+    94.40000000000055,
+    33.399999999999636,
+    27.699999999999818,
+    27.699999999999818,
+    27.900000000000546,
+    27.699999999999818
+  ],
+  "loadedGeometry": {
+    "thickness": 0.042,
+    "gap": 0.004,
+    "tolerance": 0.00001,
+    "attachedMinGap": 0.00399994319543419,
+    "attachedMinSignedDistance": 0.003933969324960671,
+    "worstAttachedSample": {
+      "panelId": 9,
+      "point": [
+        -1.4210908810297647,
+        -0.1534887651602427,
+        0.019576542700330414
+      ],
+      "distance": 0.003933969324960671,
+      "sampleKind": "inner-face-center",
+      "sourceFace": 1602,
+      "renderTriangleId": 13253,
+      "panelTriangle": 28,
+      "cracked": false,
+      "loose": false,
+      "supportOnly": true,
+      "complexSurface": false,
+      "lift": 0
+    },
+    "attachedMaxSignedDistance": 0.004000056022219851,
+    "worstAttachedMaxSample": {
+      "panelId": 9,
+      "point": [
+        -1.4227567911148071,
+        -0.1521252542734146,
+        0.011860815808176994
+      ],
+      "distance": 0.004000056022219851,
+      "sampleKind": "inner-vertex",
+      "sourceFace": 1602,
+      "renderedVertex": 11666
+    },
+    "attachedOuterMaxSignedDistance": 0.046000053202995835,
+    "attachedWallMaxSignedDistance": 0.03199994857513075,
+    "worstAttachedCorrection": null,
+    "attachedCorrectionMax": 0,
+    "attachedCorrectionTotalMax": 0,
+    "attachedCorrectedSamples": 0,
+    "maxThicknessError": 2.3651411918540477e-7,
+    "attachedSamples": 8929,
+    "attachedSurfaceSamples": 106878,
+    "attachedViolations": 0,
+    "detachedSweepSamples": 0,
+    "logicalSweepSamples": 0,
+    "duplicateSweepSamples": 0,
+    "zeroLengthSweepSamples": 0,
+    "detachedMinSignedDistance": 0.9329923362520686,
+    "detachedSamples": 4251,
+    "detachedInteriorSamples": 14140,
+    "detachedViolations": 0,
+    "wallSamples": 8158,
+    "drawCalls": 1,
+    "shellVertices": 42808,
+    "shellTriangles": 47424,
+    "patches": 36,
+    "debris": {
+      "floorY": -1.35,
+      "radius": 1.35,
+      "moving": 3,
+      "settled": 0,
+      "minY": -3.1563170264486136,
+      "maxRadius": 2.808283830434733,
+      "pileTop": -1.35,
+      "gridCells": 0
+    },
+    "panelAreaCV": 0.409481763410954,
+    "panelAreaRange": [
+      0.14996268953057576,
+      0.8004245707983535
+    ],
+    "method": "Random-spaced Voronoi-clipped original triangles; majority bound cracked support, frozen rigid detached templates; dynamic BVH sweeps and signed vertex/face/edge/wall checks"
+  },
+  "loadedDepth": 1.209282532451177,
+  "releaseDepth": 1.209282532451177,
+  "recoveredDepth": 0.3347762225291384,
+  "eventCounts": {
+    "shell-crack": 5,
+    "core-deform": 129,
+    "shell-fracture": 7,
+    "core-recover": 214
+  },
+  "performance": {
+    "samples": 21,
+    "p95": 211.19999999999982,
+    "max": 227.80000000000018,
+    "over100ms": 9,
+    "over250ms": 0
+  }
+}
