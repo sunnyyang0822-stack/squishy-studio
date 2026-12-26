@@ -396,7 +396,6 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
     }
     const bounds = new THREE.Box3(), normal = vec();
     function mapBody() {
-      panel.poseRevision = (panel.poseRevision || 0) + 1;
       const worldPoints = debris.points(body, body.world);
       bounds.makeEmpty();
       for (let i = 0; i < mapped.length; i++) {
@@ -408,22 +407,15 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
       bounds.expandByScalar(config.thickness + .005);
     }
     function visitVolume(sample) {
-      const cache = panel.detachedSampleCache ||= { revision: -1, points: [] };
-      if (cache.revision !== panel.poseRevision) {
-        cache.points.length = 0;
-        for (const entry of panel.fullSupportSamples) {
-          const position = vec();
-          for (const node of entry.nodes) {
-            const vertex = mapped[node >> 1];
-            position.add(vertex.rendered);
-            if (node & 1) position.addScaledVector(vertex.renderedNormal, config.thickness);
-          }
-          cache.points.push(position.multiplyScalar(1 / entry.nodes.length));
+      const position = panel.detachedSamplePoint ||= vec();
+      for (const entry of panel.fullSupportSamples) {
+        position.set(0, 0, 0);
+        for (const node of entry.nodes) {
+          const vertex = mapped[node >> 1];
+          position.add(vertex.rendered);
+          if (node & 1) position.addScaledVector(vertex.renderedNormal, config.thickness);
         }
-        cache.revision = panel.poseRevision;
-      }
-      for (const position of cache.points) {
-        if (sample(position) === false) return false;
+        if (sample(position.multiplyScalar(1 / entry.nodes.length)) === false) return false;
       }
       return true;
     }
