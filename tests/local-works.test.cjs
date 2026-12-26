@@ -109,6 +109,20 @@ test('损坏、旧版和失效记录单独隔离，保留原数据；点击时�
   await assert.rejects(api.openWork(good.id, noOpen), { code: 'NOT_FOUND' });
 });
 
+test('写入后读回失败只撤销当次新键，重试成功仅多一份作品', async () => {
+  const previous = await api.save(input);
+  const read = store.getItem;
+  let reads = 0;
+  store.getItem = key => {
+    if (++reads === 2) throw new DOMException('', 'SecurityError');
+    return read(key);
+  };
+  await assert.rejects(api.save(input), { code: 'UNAVAILABLE' });
+  assert.deepEqual((await api.list()).works, [previous]);
+  const retry = await api.save(input);
+  assert.deepEqual(new Set((await api.list()).works.map(work => work.id)), new Set([previous.id, retry.id]));
+});
+
 test('保留已有记录，明确区分空间不足、拒绝、静默写失败和标识碰撞', async t => {
   const first = await api.save(input);
   const before = [...rows];

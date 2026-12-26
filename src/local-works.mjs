@@ -74,7 +74,14 @@ export async function save(input) {
       const work = { id, version: 1, recipeVersion: 1, createdAt: Date.now(), recipe };
       const raw = JSON.stringify(work);
       store.setItem(key, raw);
-      if (store.getItem(key) !== raw) throw new LocalWorksError('WRITE_FAILED');
+      try {
+        if (store.getItem(key) !== raw) throw new LocalWorksError('WRITE_FAILED');
+      } catch (error) {
+        // A read-back failure must not leave a second work after a retry.
+        // This key was absent before this write. Never clear the whole store.
+        store.removeItem(key);
+        throw error;
+      }
       return work;
     }
     throw new LocalWorksError('WRITE_FAILED');
