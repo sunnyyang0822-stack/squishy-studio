@@ -197,7 +197,7 @@ async function buildScene(id, url) {
     original(shader);
     shader.uniforms.filmShade = { value: shade };
     shader.fragmentShader = shader.fragmentShader.replace('uniform float filmBase', 'uniform sampler2D filmShade;\nuniform float filmBase')
-      .replace('gl_FragColor = vec4(vec3(filmTint) * filmAlpha * .3 + specular, filmAlpha);', 'float s = texture2D(filmShade, vUv).r; float a = clamp(filmAlpha + s * .42, 0., .95);\n        gl_FragColor = vec4(vec3(filmTint) * filmAlpha * .3 + vec3(.18, .15, .16) * s * .42 + specular, a);');
+      .replace('gl_FragColor = vec4(vec3(filmTint) * filmAlpha * .18 + specular, filmAlpha);', 'float s = texture2D(filmShade, vUv).r; float a = clamp(filmAlpha + s * .42, 0., .95);\n        gl_FragColor = vec4(vec3(filmTint) * filmAlpha * .18 + vec3(.18, .15, .16) * s * .42 + specular, a);');
   })(shadeMaterial.onBeforeCompile);
   for (const name of ['film-front', 'film-back']) {
     const node = byName(name), points = node.isPoints ? node : node.children.find(child => child.isPoints);
