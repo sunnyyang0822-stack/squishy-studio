@@ -13,6 +13,7 @@ let browser;
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: dpr, isMobile: name !== 'desktop', hasTouch: name !== 'desktop' });
     page.on('pageerror', error => report.errors.push(error.message));
     page.on('response', response => { if (response.status() >= 400) report.errors.push(`${response.status()} ${response.url()}`); });
+    await page.route('**/.local/reference/pvc-bag-hall.jpg', route => route.fulfill({ path: `${root}/artifacts/issue-37/review/reference.jpg` }));
     await page.goto(`${base}/artifacts/issue-37/review/`);
     await page.waitForSelector('body[data-ready="true"]', { timeout: 90000 });
     const stats = await page.locator('#stats').textContent();
