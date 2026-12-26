@@ -183,7 +183,7 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
     average.normalize(); panel.supportOnly = localNormals.some(normal => normal.dot(average) < .55);
   }
   for (const panel of panels) {
-    panel.start = records.length;
+    panel.start = records.length; panel.triangleBase = indices.length / 3;
     for (let i = 0; i < panel.vertices.length; i++) records.push({ panel, vertex: i, layer: 0 }, { panel, vertex: i, layer: 1 });
     for (let t = 0; t < panel.triangles.length; t++) { const [a, b, c] = panel.triangles[t], offset = panel.start; indices.push(offset + a * 2 + 1, offset + b * 2 + 1, offset + c * 2 + 1, offset + c * 2, offset + b * 2, offset + a * 2); sourceFaces.push(panel.sourceFaces[t], -1); }
     for (const edge of panel.boundary) {
@@ -194,12 +194,12 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
     }
     panel.end = records.length;
   }
-  if (fullSurfaceSupport || config.surfaceContact) {
+  function prepareVolumes(targets) {
     // Samples describe the actual two-sided volume using base vertex + layer
     // IDs. Shared surface/wall edges reuse the same query; no distinct sample
     // position is omitted. Hints remain owned by a stable sample across frames.
-    let triangleBase = 0;
-    for (const panel of panels) {
+    for (const panel of targets) {
+      const triangleBase = panel.triangleBase;
       const samples = new Map();
       const add = (nodes, context) => {
         const sorted = nodes.slice().sort((a, b) => a - b), key = sorted.join(',');
@@ -232,9 +232,9 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
           for (const sample of group.samples) sample.cluster = group;
         }
       }
-      triangleBase += panel.triangles.length * 2 + panel.boundary.length * 2;
     }
   }
+  if (fullSurfaceSupport || config.surfaceContact) prepareVolumes(panels);
   const shell = new THREE.BufferGeometry(), output = new Float32Array(records.length * 3), outputNormals = new Float32Array(output.length);
   shell.setAttribute('position', new THREE.BufferAttribute(output, 3).setUsage(THREE.DynamicDrawUsage));
   shell.setAttribute('normal', new THREE.BufferAttribute(outputNormals, 3).setUsage(THREE.DynamicDrawUsage)); shell.setIndex(indices);
@@ -492,7 +492,20 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
             const distance = sample(centroid);
             const ball = scratch ? scratch.ball : undefined; if (ball) { ball.point = centroid; ball.distance = distance; }
             for (let k = 0; k < 3; k++) sample((scratch ? scratch.edge.copy(points[k]) : points[k].clone()).add(points[(k + 1) % 3]).multiplyScalar(.5), ball);
-        }
+          }
+          // A turning fracture wall can cross the rebounding rim between
+          // clear corners. Check both rendered triangle centers before accepting.
+          if (minimum >= .00299) {
+            const wall = panel.wallCenter ||= vec();
+            for (const [a, b] of panel.boundary) {
+              const left = mapped[a], right = mapped[b];
+              sample(wall.copy(left.rendered).addScaledVector(right.rendered, 2)
+                .addScaledVector(right.renderedNormal, config.thickness).multiplyScalar(1 / 3));
+              sample(wall.copy(right.rendered).addScaledVector(left.rendered, 2)
+                .addScaledVector(right.renderedNormal, config.thickness)
+                .addScaledVector(left.renderedNormal, config.thickness).multiplyScalar(1 / 3));
+            }
+          }
         }
         if (minimum >= (acceptSafeClearance ? safeDebrisClearance : .00299)) { converged = true; break; }
         const correction = pushNormal.multiplyScalar((requiredClearance - minimum) * 1.15);
@@ -512,7 +525,11 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
         const worldCorrection = correction.clone().applyMatrix3(worldLinear); body.position.add(worldCorrection);
         const direction = worldCorrection.clone().normalize(); body.velocity.addScaledVector(direction, -Math.min(0, body.velocity.dot(direction)));
       }
-      if (config.multiContactCollision && !converged) {
+      if (!converged) {
+        // A deep dent can trap a chip between opposing normals. The last
+        // correction is unverified, even for the single-contact solver.
+        // Build full volume sites lazily for this chip only on that slow path.
+        if (!panel.fullSupportSamples) prepareVolumes([panel]);
         mapBody();
         if (!hasClearance()) {
           const previous = panel.lastClearDebrisPose;
