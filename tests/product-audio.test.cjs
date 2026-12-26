@@ -9,4 +9,5 @@ test('音频事件合同覆盖顺序去重、局部露芯、三种内芯和显�
   assert.match(source, /event\.localExposure === true/);
   assert.match(source, /event\.restoring/);
   assert.match(source, /mixer\.stop\(\)/);
+  assert.match(source, /lastShellTime/);
 });

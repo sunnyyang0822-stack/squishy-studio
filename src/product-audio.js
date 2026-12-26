@@ -18,6 +18,7 @@ export function createProductAudio({ muted = true, volume = .75 } = {}) {
   let disposed = false;
   let lastSequence = -1;
   let recipeKey = null;
+  let lastShellTime = -Infinity;
   let coreVoice;
   const mixer = createMixer({ muted, volume, load: loadBank });
 
@@ -43,6 +44,7 @@ export function createProductAudio({ muted = true, volume = .75 } = {}) {
     if (!activeRecipe(event)) return false;
     const shellKey = SHELLS[event.shellMaterial === 'polish' ? 'polish' : event.waxThickness];
     if (event.type === 'shell-crack' && shellKey) {
+      lastShellTime = event.time ?? lastShellTime;
       mixer.play(shellKey, {
         level: clamp(.22 + (event.count ?? 1) * .11, .22, .78),
         rate: event.measure === 'damaged-vertices' ? 1.12 : 1,
@@ -50,6 +52,9 @@ export function createProductAudio({ muted = true, volume = .75 } = {}) {
       return true;
     }
     if (event.type === 'shell-fracture' && shellKey) {
+      // B emits shell-crack immediately before shell-fracture for one frame.
+      // Keep the fracture event observable without creating a doubled crack.
+      if (Number.isFinite(event.time) && Math.abs(event.time - lastShellTime) < .04) return true;
       mixer.play(shellKey, { level: clamp(.35 + (event.count ?? 1) * .1, .35, .8), rate: 1.08 });
       return true;
     }
