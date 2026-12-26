@@ -1,0 +1,125 @@
+{
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "actualPhone": false,
+  "input": "touch",
+  "complete": true,
+  "bundleSha256": "fe86e7356c2e6ce0b7d19e565ed4a1bbce75339c46200f2eb8474cb81c6f2f66",
+  "steps": [
+    {
+      "label": "intact",
+      "input": {
+        "trusted": true,
+        "pointerType": "touch",
+        "x": 195.36021423339844,
+        "y": 428.8603210449219
+      },
+      "event": {
+        "version": 1,
+        "sequence": 4,
+        "recipeKey": "[\"orb\",\"clay\",\"mint\",\"wax\",\"rose\",\"thin\"]",
+        "styleId": "orb",
+        "feelId": "clay",
+        "shellMaterial": "wax",
+        "waxThickness": "thin",
+        "type": "core-deform",
+        "time": 3.0201,
+        "elapsed": 0.016666666666666666,
+        "exposure": 0,
+        "exposureScope": "global-detached-panel-fraction",
+        "localExposure": false,
+        "active": true,
+        "restoring": false,
+        "displacement": 0.001956462860107426,
+        "speed": 0.11738777160644558
+      }
+    },
+    {
+      "label": "repress",
+      "input": {
+        "trusted": true,
+        "pointerType": "touch",
+        "x": 195.36021423339844,
+        "y": 428.8603210449219
+      },
+      "event": {
+        "version": 1,
+        "sequence": 140,
+        "recipeKey": "[\"orb\",\"clay\",\"mint\",\"wax\",\"rose\",\"thin\"]",
+        "styleId": "orb",
+        "feelId": "clay",
+        "shellMaterial": "wax",
+        "waxThickness": "thin",
+        "type": "core-deform",
+        "time": 6.2863,
+        "elapsed": 0.016666666666666666,
+        "exposure": 0.08888888888888889,
+        "exposureScope": "global-detached-panel-fraction",
+        "localExposure": true,
+        "active": true,
+        "restoring": false,
+        "displacement": 0.0013954639434814453,
+        "speed": 0.08372783660888672
+      }
+    },
+    {
+      "label": "adjacent",
+      "input": {
+        "trusted": true,
+        "pointerType": "touch",
+        "x": 312.65252685546875,
+        "y": 405.256103515625
+      },
+      "event": {
+        "version": 1,
+        "sequence": 167,
+        "recipeKey": "[\"orb\",\"clay\",\"mint\",\"wax\",\"rose\",\"thin\"]",
+        "styleId": "orb",
+        "feelId": "clay",
+        "shellMaterial": "wax",
+        "waxThickness": "thin",
+        "type": "core-deform",
+        "time": 6.8085,
+        "elapsed": 0.016600000000000364,
+        "exposure": 0.08888888888888889,
+        "exposureScope": "global-detached-panel-fraction",
+        "localExposure": false,
+        "active": true,
+        "restoring": false,
+        "displacement": 0.0019468834298879767,
+        "speed": 0.11728213433059843
+      }
+    },
+    {
+      "label": "restored",
+      "input": {
+        "trusted": true,
+        "pointerType": "touch",
+        "x": 195.36021423339844,
+        "y": 428.8603210449219
+      },
+      "event": {
+        "version": 1,
+        "sequence": 246,
+        "recipeKey": "[\"orb\",\"clay\",\"mint\",\"wax\",\"rose\",\"thin\"]",
+        "styleId": "orb",
+        "feelId": "clay",
+        "shellMaterial": "wax",
+        "waxThickness": "thin",
+        "type": "core-deform",
+        "time": 8.2639,
+        "elapsed": 0.016666666666666666,
+        "exposure": 0,
+        "exposureScope": "global-detached-panel-fraction",
+        "localExposure": false,
+        "active": true,
+        "restoring": false,
+        "displacement": 0.001956462860107426,
+        "speed": 0.11738777160644558
+      }
+    }
+  ]
+}

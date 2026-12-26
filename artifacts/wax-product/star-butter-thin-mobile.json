@@ -1,0 +1,338 @@
+{
+  "style": "star",
+  "core": "butter",
+  "thickness": "thin",
+  "device": "mobile",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 1,
+  "actualPhone": false,
+  "browser": "159.0.4402.78",
+  "complete": true,
+  "bundleSha256": "6f199f28bf60437826ef0937af881e481b1e69660189d945e157f0aa2afceb49",
+  "contact": {
+    "face": 9316,
+    "point": [
+      0.4869573016961416,
+      0.14230812589327493,
+      0.47812584042549133
+    ],
+    "normal": [
+      0.16849955916404724,
+      0.25966501235961914,
+      0.9494292934735618
+    ],
+    "radialDot": 0.11900453193646529,
+    "score": 0.00022927690631917828,
+    "region": "arm connection",
+    "x": 259.1599161272276,
+    "y": 380.3678252817572
+  },
+  "short": {
+    "elapsed": 115.79999999701977,
+    "detached": 0,
+    "gpuCoreError": 0
+  },
+  "frames": [
+    16.699999999999818,
+    22.199999999999818,
+    50,
+    72.10000000000036,
+    55.80000000000018,
+    60.899999999999636,
+    50.100000000000364,
+    50.099999999999454,
+    55.400000000000546,
+    44.399999999999636,
+    50,
+    55.600000000000364,
+    88.79999999999927,
+    66.70000000000073,
+    66.59999999999945,
+    72.30000000000018,
+    66.80000000000018,
+    55.30000000000018,
+    55.69999999999982,
+    50,
+    33.19999999999982,
+    44.5,
+    38.899999999999636,
+    55.5,
+    50.100000000000364,
+    33.399999999999636,
+    44.400000000000546,
+    38.69999999999982,
+    22.199999999999818,
+    33.400000000000546,
+    27.699999999999818,
+    38.899999999999636,
+    27.900000000000546,
+    27.699999999999818,
+    28,
+    27.699999999999818,
+    22.199999999999818,
+    27.699999999999818,
+    33.400000000000546,
+    27.599999999999454,
+    27.900000000000546,
+    33.30000000000018,
+    33.399999999999636,
+    27.800000000000182,
+    33.30000000000018,
+    27.799999999999272,
+    22.100000000000364,
+    22.199999999999818,
+    27.800000000000182,
+    22.300000000000182,
+    27.800000000000182,
+    16.599999999999454,
+    27.800000000000182
+  ],
+  "loadedGeometry": {
+    "thickness": 0.014,
+    "gap": 0.004,
+    "tolerance": 0.00001,
+    "attachedMinGap": 0.003999942716302156,
+    "attachedMinSignedDistance": 0.0005078049242413584,
+    "worstAttachedSample": {
+      "panelId": 35,
+      "point": [
+        0.4705061912536621,
+        0.023311657831072807,
+        -0.16692690551280975
+      ],
+      "distance": 0.0005078049242413584,
+      "sampleKind": "outer-vertex",
+      "sourceFace": 9296,
+      "renderedVertex": 16509,
+      "cracked": true,
+      "loose": true,
+      "supportOnly": false,
+      "complexSurface": false,
+      "lift": 0.03458215801090193
+    },
+    "attachedMaxSignedDistance": 0.0055696898470635,
+    "worstAttachedMaxSample": {
+      "panelId": 164,
+      "point": [
+        0.5165486335754395,
+        -0.1792616993188858,
+        0.3125222325325012
+      ],
+      "distance": 0.0055696898470635,
+      "sampleKind": "inner-vertex",
+      "sourceFace": 7607,
+      "renderedVertex": 70350
+    },
+    "attachedOuterMaxSignedDistance": 0.019132703677307995,
+    "attachedWallMaxSignedDistance": 0.014570329749020052,
+    "worstAttachedCorrection": {
+      "panelId": 35,
+      "time": 4.85609999999404,
+      "attempt": 0,
+      "point": [
+        0.6399656924863544,
+        0.0902522417912494,
+        0.06174171809745942
+      ],
+      "distance": -0.003367556164606125,
+      "shift": [
+        0.002782138675533115,
+        -0.001867657246376402,
+        0.0024779195276092136
+      ],
+      "hitNormal": [
+        0.6675707694502192,
+        -0.4481420699828562,
+        0.5945737573145343
+      ],
+      "sampleKind": "outer-vertex",
+      "sourceFace": 9392,
+      "renderedVertex": 16597,
+      "nearestFace": {
+        "face": 9392,
+        "ids": [
+          4790,
+          4778,
+          4777
+        ],
+        "points": [
+          [
+            0.6536083221435547,
+            0.08766297250986099,
+            0.05013638734817505
+          ],
+          [
+            0.6187436580657959,
+            0.09572526067495346,
+            0.09535816311836243
+          ],
+          [
+            0.6267838478088379,
+            0.05773812532424927,
+            0.05769920349121094
+          ]
+        ],
+        "normal": [
+          0.6675707694502192,
+          -0.4481420699828562,
+          0.5945737573145343
+        ],
+        "originalNormal": [
+          0.2857897489764112,
+          0.19375756258406499,
+          0.9384999873849132
+        ],
+        "normalDotOriginal": 0.6619614311930031,
+        "pointSignedPlaneDistance": -0.0033675561646061038,
+        "nearestDistance": 0.003367556164606125,
+        "mappedNormalDots": [
+          -0.28627580159888494
+        ]
+      },
+      "ownFaces": [
+        {
+          "face": 9392,
+          "ids": [
+            4790,
+            4778,
+            4777
+          ],
+          "points": [
+            [
+              0.6536083221435547,
+              0.08766297250986099,
+              0.05013638734817505
+            ],
+            [
+              0.6187436580657959,
+              0.09572526067495346,
+              0.09535816311836243
+            ],
+            [
+              0.6267838478088379,
+              0.05773812532424927,
+              0.05769920349121094
+            ]
+          ],
+          "normal": [
+            0.6675707694502192,
+            -0.4481420699828562,
+            0.5945737573145343
+          ],
+          "originalNormal": [
+            0.2857897489764112,
+            0.19375756258406499,
+            0.9384999873849132
+          ],
+          "normalDotOriginal": 0.6619614311930031,
+          "pointSignedPlaneDistance": -0.0033675561646061038,
+          "nearestDistance": 0.003367556164606125,
+          "mappedNormalDots": [
+            -0.28627580159888494
+          ]
+        }
+      ],
+      "vertices": [
+        {
+          "index": 44,
+          "sourceFace": 9392,
+          "sourcePoint": [
+            0.6536083221435547,
+            0.08766297250986099,
+            0.05013638734817505
+          ],
+          "sourceNormal": [
+            -0.8051113135052683,
+            0.18649544388885952,
+            0.5630410484809424
+          ],
+          "rendered": [
+            0.6512372508754282,
+            0.08764130557680536,
+            0.05385914341872623
+          ],
+          "authoredNormal": [
+            0.29959631947248877,
+            0.1984975503550395,
+            0.9331884953542811
+          ],
+          "sourceNormalGap": 0.004000999999999958
+        }
+      ],
+      "afterProjection": {
+        "point": [
+          0.6417872766192366,
+          0.08860708675395412,
+          0.06489138528001415
+        ],
+        "actualNearestSignedDistance": 0.00045845279147842824,
+        "nearestFace": 9392,
+        "normal": [
+          0.6675707694502192,
+          -0.4481420699828562,
+          0.5945737573145343
+        ]
+      }
+    },
+    "attachedCorrectionMax": 0.004167556164606124,
+    "attachedCorrectionTotalMax": 0.008149899280524455,
+    "attachedCorrectedSamples": 949,
+    "maxThicknessError": 1.7258072151568604e-7,
+    "attachedSamples": 17119,
+    "attachedSurfaceSamples": 203708,
+    "attachedViolations": 0,
+    "detachedSweepSamples": 3233,
+    "logicalSweepSamples": 11368,
+    "duplicateSweepSamples": 3024,
+    "zeroLengthSweepSamples": 5111,
+    "detachedMinSignedDistance": 0.6099102791966685,
+    "detachedSamples": 381,
+    "detachedInteriorSamples": 1250,
+    "detachedViolations": 0,
+    "wallSamples": 20790,
+    "drawCalls": 1,
+    "shellVertices": 77620,
+    "shellTriangles": 69544,
+    "patches": 180,
+    "debris": {
+      "floorY": -1.35,
+      "radius": 1.35,
+      "moving": 2,
+      "settled": 0,
+      "minY": -2.719780443119037,
+      "maxRadius": 1.8406811139389099,
+      "pileTop": -1.35,
+      "gridCells": 0
+    },
+    "panelAreaCV": 0.6045358129609913,
+    "panelAreaRange": [
+      0.010699146429635466,
+      0.14991484531395083
+    ],
+    "method": "Random-spaced Voronoi-clipped original triangles; majority bound cracked support, frozen rigid detached templates; dynamic BVH sweeps and signed vertex/face/edge/wall checks"
+  },
+  "loadedDepth": 0.8901351237664046,
+  "releaseDepth": 0.8901351237664046,
+  "recoveredDepth": 0.282843439481156,
+  "eventCounts": {
+    "shell-crack": 7,
+    "core-deform": 140,
+    "shell-fracture": 13,
+    "core-recover": 158
+  },
+  "localExposure": {
+    "covered": 113,
+    "exposed": 27,
+    "unknown": 0
+  },
+  "performance": {
+    "samples": 53,
+    "p95": 72.10000000000036,
+    "max": 88.79999999999927,
+    "over100ms": 0,
+    "over250ms": 0
+  }
+}

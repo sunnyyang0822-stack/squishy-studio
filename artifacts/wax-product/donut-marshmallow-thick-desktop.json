@@ -1,0 +1,178 @@
+{
+  "style": "donut",
+  "core": "marshmallow",
+  "thickness": "thick",
+  "device": "desktop",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "dpr": 1,
+  "actualPhone": false,
+  "browser": "159.0.4402.78",
+  "complete": true,
+  "bundleSha256": "2a28214803c73f409f6ac95f1b1b9467e20aa37bd2279ced445ab112b5ca88c7",
+  "contact": {
+    "face": 37,
+    "point": [
+      0.38342512647310895,
+      0.006066811250933668,
+      0.28227900465329486
+    ],
+    "normal": [
+      -0.7638531525929769,
+      -0.012966513633728027,
+      0.6420568029085796
+    ],
+    "radialDot": -0.2929591570306436,
+    "score": 0.00004853769011124704,
+    "region": "inner wall",
+    "x": 740.1698142910998,
+    "y": 424.6476037431457
+  },
+  "short": {
+    "elapsed": 139.79999999701977,
+    "detached": 0,
+    "gpuCoreError": 0
+  },
+  "frames": [
+    55.5,
+    49.900000000000546,
+    55.5,
+    55.599999999999454,
+    55.5,
+    44.5,
+    50.100000000000364,
+    44.30000000000018,
+    44.399999999999636,
+    44.400000000000546,
+    77.89999999999964,
+    83.30000000000018,
+    66.5,
+    66.69999999999982,
+    61.30000000000018,
+    55.5,
+    66.5,
+    61.19999999999982,
+    50,
+    50,
+    61.19999999999982,
+    55.600000000000364,
+    61,
+    44.399999999999636,
+    44.5,
+    38.900000000000546,
+    44.399999999999636,
+    44.399999999999636,
+    55.600000000000364,
+    49.899999999999636,
+    55.5,
+    83.40000000000055,
+    61.30000000000018,
+    49.79999999999927,
+    55.5,
+    50.100000000000364,
+    49.899999999999636,
+    50.100000000000364,
+    50,
+    49.899999999999636
+  ],
+  "loadedGeometry": {
+    "thickness": 0.042,
+    "gap": 0.004,
+    "tolerance": 0.00001,
+    "attachedMinGap": 0.003999941816729222,
+    "attachedMinSignedDistance": 0.0039902001440780665,
+    "worstAttachedSample": {
+      "panelId": 11,
+      "point": [
+        -0.26775988936424255,
+        -0.07644169280926386,
+        0.03863622701073588
+      ],
+      "distance": 0.0039902001440780665,
+      "sampleKind": "inner-face-center",
+      "sourceFace": 6670,
+      "renderTriangleId": 15881,
+      "panelTriangle": 864,
+      "cracked": false,
+      "loose": false,
+      "supportOnly": true,
+      "complexSurface": false,
+      "lift": 0
+    },
+    "attachedMaxSignedDistance": 0.004000054803871043,
+    "worstAttachedMaxSample": {
+      "panelId": 2,
+      "point": [
+        -0.38704296946525574,
+        1.081713080406189,
+        0.11491472274065018
+      ],
+      "distance": 0.004000054803871043,
+      "sampleKind": "inner-vertex",
+      "sourceFace": 3650,
+      "renderedVertex": 1776
+    },
+    "attachedOuterMaxSignedDistance": 0.04600005486241045,
+    "attachedWallMaxSignedDistance": 0.03199994175039268,
+    "worstAttachedCorrection": null,
+    "attachedCorrectionMax": 0,
+    "attachedCorrectionTotalMax": 0,
+    "attachedCorrectedSamples": 0,
+    "maxThicknessError": 2.2662849146620756e-7,
+    "attachedSamples": 7119,
+    "attachedSurfaceSamples": 85158,
+    "attachedViolations": 0,
+    "detachedSweepSamples": 0,
+    "logicalSweepSamples": 0,
+    "duplicateSweepSamples": 0,
+    "zeroLengthSweepSamples": 0,
+    "detachedMinSignedDistance": 0.002671358563532265,
+    "detachedSamples": 3846,
+    "detachedInteriorSamples": 12800,
+    "detachedViolations": 0,
+    "wallSamples": 7096,
+    "drawCalls": 1,
+    "shellVertices": 39096,
+    "shellTriangles": 42304,
+    "patches": 36,
+    "debris": {
+      "floorY": -1.35,
+      "radius": 1.35,
+      "moving": 2,
+      "settled": 0,
+      "minY": -2.010624991562106,
+      "maxRadius": 1.9246527797825972,
+      "pileTop": -1.35,
+      "gridCells": 0
+    },
+    "panelAreaCV": 0.20949091971501058,
+    "panelAreaRange": [
+      0.20858093511892453,
+      0.5539406795504145
+    ],
+    "method": "Random-spaced Voronoi-clipped original triangles; majority bound cracked support, frozen rigid detached templates; dynamic BVH sweeps and signed vertex/face/edge/wall checks"
+  },
+  "loadedDepth": 0.2521692448270165,
+  "releaseDepth": 0.26134828466044197,
+  "recoveredDepth": 0.26134828466044197,
+  "eventCounts": {
+    "shell-crack": 4,
+    "core-deform": 168,
+    "shell-fracture": 7,
+    "core-motion-end": 4
+  },
+  "localExposure": {
+    "covered": 48,
+    "exposed": 120,
+    "unknown": 0
+  },
+  "performance": {
+    "samples": 40,
+    "p95": 83.30000000000018,
+    "max": 83.40000000000055,
+    "over100ms": 0,
+    "over250ms": 0
+  }
+}

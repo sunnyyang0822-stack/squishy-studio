@@ -1,0 +1,2610 @@
+{
+  "generatedAt": "2026-12-26T08:50:51.569Z",
+  "bundleSha256": "fe86e7356c2e6ce0b7d19e565ed4a1bbce75339c46200f2eb8474cb81c6f2f66",
+  "actualPhone": false,
+  "totalCombinations": 63,
+  "verifiedFunctional": 62,
+  "observedPerformanceBlockers": [
+    "云朵/黏土/厚",
+    "云朵/棉花糖/薄",
+    "云朵/棉花糖/厚",
+    "云朵/慢回弹/薄",
+    "云朵/慢回弹/中",
+    "云朵/慢回弹/厚",
+    "圆柱/棉花糖/厚",
+    "圆柱/慢回弹/厚",
+    "甜甜圈/黏土/厚",
+    "甜甜圈/慢回弹/薄",
+    "甜甜圈/慢回弹/厚",
+    "三角锥/慢回弹/薄",
+    "三角锥/慢回弹/厚",
+    "五瓣花/黏土/厚",
+    "五瓣花/棉花糖/厚",
+    "五瓣花/慢回弹/厚",
+    "五角星/黏土/厚",
+    "五角星/棉花糖/厚",
+    "五角星/慢回弹/厚"
+  ],
+  "integration": "A must connect createFinishedScene; historical detail/play unchanged",
+  "rows": [
+    {
+      "style": "orb",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "圆球/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 64,
+            "p95": 50,
+            "max": 55.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 71,
+            "p95": 39,
+            "max": 44.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "圆球/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 92,
+            "p95": 27.899999999999636,
+            "max": 33.40000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 98,
+            "p95": 27.800000000000182,
+            "max": 38.79999999999973,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "圆球/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 135,
+            "p95": 27.800000000000182,
+            "max": 55.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 160,
+            "p95": 22.199999999999818,
+            "max": 44.19999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "圆球/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 62,
+            "p95": 55.5,
+            "max": 61.19999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 83,
+            "p95": 38.899999999999636,
+            "max": 49.90000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "圆球/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 128,
+            "p95": 27.799999999999727,
+            "max": 27.90000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 108,
+            "p95": 27.800000000000182,
+            "max": 33.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "圆球/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 96,
+            "p95": 33.29999999999973,
+            "max": 55.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 121,
+            "p95": 27.90000000000009,
+            "max": 55.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "圆球/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": true,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-butter-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 46,
+            "p95": 77.80000000000018,
+            "max": 89,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-butter-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 46,
+            "p95": 77.79999999999927,
+            "max": 94.59999999999945,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "圆球/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 71,
+            "p95": 55.59999999999991,
+            "max": 66.70000000000027,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 94,
+            "p95": 38.90000000000009,
+            "max": 61.09999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "orb",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "圆球/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "orb-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 139,
+            "p95": 27.699999999999818,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "orb-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 117,
+            "p95": 33.399999999999636,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "orb-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "云朵/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 40,
+            "p95": 72.29999999999927,
+            "max": 77.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 35,
+            "p95": 88.80000000000018,
+            "max": 99.89999999999964,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "云朵/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 50,
+            "p95": 66.80000000000018,
+            "max": 66.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 52,
+            "p95": 66.70000000000073,
+            "max": 66.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "云朵/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 29,
+            "p95": 133.40000000000055,
+            "max": 166.59999999999945,
+            "over100ms": 6,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 25,
+            "p95": 233.30000000000018,
+            "max": 377.6999999999998,
+            "over100ms": 9,
+            "over250ms": 1
+          },
+          "screenshot": "cloud-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "云朵/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 34,
+            "p95": 144.39999999999964,
+            "max": 166.80000000000018,
+            "over100ms": 4,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 25,
+            "p95": 133.29999999999927,
+            "max": 133.40000000000055,
+            "over100ms": 4,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "云朵/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 53,
+            "p95": 66.69999999999982,
+            "max": 66.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 54,
+            "p95": 66.69999999999982,
+            "max": 66.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "云朵/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 22,
+            "p95": 161.20000000000073,
+            "max": 172.30000000000018,
+            "over100ms": 13,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 16,
+            "p95": 222.30000000000018,
+            "max": 222.30000000000018,
+            "over100ms": 16,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "云朵/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-butter-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 7,
+            "p95": 1027.6000000000004,
+            "max": 1027.6000000000004,
+            "over100ms": 6,
+            "over250ms": 2
+          },
+          "screenshot": "cloud-butter-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 9,
+            "p95": 422.5,
+            "max": 422.5,
+            "over100ms": 7,
+            "over250ms": 4
+          },
+          "screenshot": "cloud-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "云朵/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 7,
+            "p95": 516.6999999999989,
+            "max": 516.6999999999989,
+            "over100ms": 5,
+            "over250ms": 4
+          },
+          "screenshot": "cloud-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 21,
+            "p95": 216.59999999999945,
+            "max": 255.69999999999982,
+            "over100ms": 7,
+            "over250ms": 1
+          },
+          "screenshot": "cloud-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cloud",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "云朵/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cloud-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 42,
+            "p95": 105.5,
+            "max": 116.69999999999982,
+            "over100ms": 3,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cloud-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 51,
+            "p95": 94.30000000000018,
+            "max": 94.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cloud-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "圆柱/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 59,
+            "p95": 44.600000000000364,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 61,
+            "p95": 44.5,
+            "max": 49.900000000000546,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "圆柱/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 62,
+            "p95": 49.80000000000018,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 115,
+            "p95": 27.90000000000009,
+            "max": 44.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "圆柱/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 72,
+            "p95": 83.19999999999982,
+            "max": 99.90000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 70,
+            "p95": 77.70000000000027,
+            "max": 100,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "圆柱/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 56,
+            "p95": 61.09999999999991,
+            "max": 66.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 60,
+            "p95": 49.899999999999636,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "圆柱/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 73,
+            "p95": 44.40000000000009,
+            "max": 55.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 72,
+            "p95": 44.5,
+            "max": 55.70000000000027,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "圆柱/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 45,
+            "p95": 111.09999999999991,
+            "max": 133.5,
+            "over100ms": 3,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 43,
+            "p95": 111,
+            "max": 127.80000000000018,
+            "over100ms": 3,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "圆柱/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-butter-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 38,
+            "p95": 77.90000000000055,
+            "max": 99.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-butter-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 37,
+            "p95": 83.40000000000055,
+            "max": 88.79999999999927,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "圆柱/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 64,
+            "p95": 61.40000000000009,
+            "max": 72.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 61,
+            "p95": 55.79999999999973,
+            "max": 72.09999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "cylinder",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "圆柱/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "cylinder-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 31,
+            "p95": 166.70000000000027,
+            "max": 183.19999999999982,
+            "over100ms": 6,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "cylinder-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 32,
+            "p95": 161.0999999999999,
+            "max": 177.5999999999999,
+            "over100ms": 6,
+            "over250ms": 0
+          },
+          "screenshot": "cylinder-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "甜甜圈/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 35,
+            "p95": 72.39999999999964,
+            "max": 77.39999999999964,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 35,
+            "p95": 72.29999999999927,
+            "max": 72.30000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "甜甜圈/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 55,
+            "p95": 55.599999999999454,
+            "max": 55.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 57,
+            "p95": 55.600000000000364,
+            "max": 66.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "甜甜圈/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 37,
+            "p95": 244.30000000000018,
+            "max": 277.8000000000002,
+            "over100ms": 8,
+            "over250ms": 1
+          },
+          "screenshot": "donut-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 35,
+            "p95": 188.89999999999964,
+            "max": 205.60000000000036,
+            "over100ms": 7,
+            "over250ms": 0
+          },
+          "screenshot": "donut-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "甜甜圈/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 34,
+            "p95": 88.80000000000018,
+            "max": 100,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 36,
+            "p95": 83.39999999999964,
+            "max": 88.90000000000055,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "甜甜圈/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 42,
+            "p95": 77.79999999999973,
+            "max": 77.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 42,
+            "p95": 66.69999999999982,
+            "max": 78,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "甜甜圈/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 41,
+            "p95": 72.40000000000009,
+            "max": 83.30000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 42,
+            "p95": 66.80000000000018,
+            "max": 88.90000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "donut-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "甜甜圈/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-butter-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 36,
+            "p95": 116.5,
+            "max": 127.69999999999982,
+            "over100ms": 4,
+            "over250ms": 0
+          },
+          "screenshot": "donut-butter-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 39,
+            "p95": 105.70000000000073,
+            "max": 111.09999999999945,
+            "over100ms": 3,
+            "over250ms": 0
+          },
+          "screenshot": "donut-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "甜甜圈/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 41,
+            "p95": 83.5,
+            "max": 116.69999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "donut-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 38,
+            "p95": 94.30000000000018,
+            "max": 100.19999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "donut-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "donut",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "甜甜圈/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "donut-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 22,
+            "p95": 211.10000000000036,
+            "max": 222.09999999999945,
+            "over100ms": 12,
+            "over250ms": 0
+          },
+          "screenshot": "donut-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "donut-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 24,
+            "p95": 166.5,
+            "max": 183.39999999999964,
+            "over100ms": 9,
+            "over250ms": 0
+          },
+          "screenshot": "donut-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "三角锥/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 83,
+            "p95": 33.40000000000009,
+            "max": 33.5,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 86,
+            "p95": 33.30000000000018,
+            "max": 33.40000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "三角锥/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 99,
+            "p95": 27.90000000000009,
+            "max": 33.40000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 102,
+            "p95": 27.800000000000182,
+            "max": 33.40000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "三角锥/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 104,
+            "p95": 61,
+            "max": 77.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 105,
+            "p95": 55.59999999999991,
+            "max": 77.80000000000018,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "三角锥/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 76,
+            "p95": 39.100000000000364,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 80,
+            "p95": 38.90000000000009,
+            "max": 39.09999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "三角锥/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 89,
+            "p95": 38.90000000000009,
+            "max": 188.69999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 109,
+            "p95": 33.30000000000018,
+            "max": 38.79999999999973,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "三角锥/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 70,
+            "p95": 77.79999999999973,
+            "max": 100.19999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 79,
+            "p95": 72.19999999999982,
+            "max": 77.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "三角锥/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-butter-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 39,
+            "p95": 111,
+            "max": 122.09999999999991,
+            "over100ms": 2,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-butter-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 43,
+            "p95": 100,
+            "max": 122.19999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "三角锥/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 64,
+            "p95": 55.59999999999991,
+            "max": 66.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 73,
+            "p95": 55.600000000000364,
+            "max": 72.19999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "pyramid",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "三角锥/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "pyramid-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 60,
+            "p95": 122.20000000000027,
+            "max": 133.30000000000018,
+            "over100ms": 5,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "pyramid-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 61,
+            "p95": 111,
+            "max": 133.4000000000001,
+            "over100ms": 5,
+            "over250ms": 0
+          },
+          "screenshot": "pyramid-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "五瓣花/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 54,
+            "p95": 50,
+            "max": 55.400000000000546,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 56,
+            "p95": 44.59999999999991,
+            "max": 50,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "五瓣花/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 55,
+            "p95": 50.100000000000364,
+            "max": 55.600000000000364,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 56,
+            "p95": 50,
+            "max": 55.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "五瓣花/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 38,
+            "p95": 138.90000000000055,
+            "max": 161.30000000000018,
+            "over100ms": 8,
+            "over250ms": 0
+          },
+          "screenshot": "flower-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 39,
+            "p95": 144.5,
+            "max": 166.59999999999945,
+            "over100ms": 7,
+            "over250ms": 0
+          },
+          "screenshot": "flower-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "五瓣花/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 45,
+            "p95": 66.59999999999991,
+            "max": 72.19999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 45,
+            "p95": 61.09999999999991,
+            "max": 66.70000000000027,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "五瓣花/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 63,
+            "p95": 50,
+            "max": 55.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 61,
+            "p95": 50.09999999999991,
+            "max": 61.20000000000027,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "五瓣花/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 28,
+            "p95": 127.59999999999991,
+            "max": 138.90000000000055,
+            "over100ms": 7,
+            "over250ms": 0
+          },
+          "screenshot": "flower-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 28,
+            "p95": 127.59999999999991,
+            "max": 138.80000000000018,
+            "over100ms": 6,
+            "over250ms": 0
+          },
+          "screenshot": "flower-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "五瓣花/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-butter-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 34,
+            "p95": 94.59999999999945,
+            "max": 122.10000000000036,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "flower-butter-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 35,
+            "p95": 99.80000000000018,
+            "max": 105.59999999999945,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "flower-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "五瓣花/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 51,
+            "p95": 83.40000000000055,
+            "max": 88.90000000000009,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 53,
+            "p95": 77.80000000000018,
+            "max": 88.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "flower-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "flower",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "五瓣花/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "flower-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 30,
+            "p95": 161.0999999999999,
+            "max": 172.30000000000018,
+            "over100ms": 6,
+            "over250ms": 0
+          },
+          "screenshot": "flower-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "flower-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 27,
+            "p95": 161.10000000000036,
+            "max": 172.19999999999982,
+            "over100ms": 6,
+            "over250ms": 0
+          },
+          "screenshot": "flower-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "clay",
+      "thickness": "thin",
+      "name": "五角星/黏土/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-clay-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 60,
+            "p95": 44.40000000000009,
+            "max": 50.100000000000364,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-clay-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-clay-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 63,
+            "p95": 44.40000000000009,
+            "max": 44.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-clay-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "clay",
+      "thickness": "medium",
+      "name": "五角星/黏土/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-clay-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 59,
+            "p95": 50,
+            "max": 50.09999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-clay-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-clay-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 62,
+            "p95": 44.69999999999982,
+            "max": 55.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-clay-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "clay",
+      "thickness": "thick",
+      "name": "五角星/黏土/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-clay-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 44,
+            "p95": 105.59999999999991,
+            "max": 116.59999999999991,
+            "over100ms": 5,
+            "over250ms": 0
+          },
+          "screenshot": "star-clay-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-clay-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 48,
+            "p95": 100,
+            "max": 111.20000000000027,
+            "over100ms": 2,
+            "over250ms": 0
+          },
+          "screenshot": "star-clay-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "marshmallow",
+      "thickness": "thin",
+      "name": "五角星/棉花糖/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-marshmallow-thin-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 45,
+            "p95": 66.59999999999991,
+            "max": 72.09999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-marshmallow-thin-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-marshmallow-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 46,
+            "p95": 61.09999999999991,
+            "max": 66.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-marshmallow-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "marshmallow",
+      "thickness": "medium",
+      "name": "五角星/棉花糖/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-marshmallow-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 62,
+            "p95": 55.5,
+            "max": 66.69999999999982,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-marshmallow-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-marshmallow-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 64,
+            "p95": 55.40000000000009,
+            "max": 55.59999999999991,
+            "over100ms": 0,
+            "over250ms": 0
+          },
+          "screenshot": "star-marshmallow-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "marshmallow",
+      "thickness": "thick",
+      "name": "五角星/棉花糖/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-marshmallow-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 35,
+            "p95": 100.09999999999991,
+            "max": 111.19999999999982,
+            "over100ms": 2,
+            "over250ms": 0
+          },
+          "screenshot": "star-marshmallow-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-marshmallow-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 34,
+            "p95": 94.5,
+            "max": 116.69999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "star-marshmallow-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "butter",
+      "thickness": "thin",
+      "name": "五角星/慢回弹/薄",
+      "preview": "merged-baseline",
+      "finishedFunctional": "pending-or-failed",
+      "restore": "pending-or-failed",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-butter-thin-desktop.json",
+          "complete": false,
+          "error": {
+            "message": "{\"thickness\":0.014,\"gap\":0.004,\"tolerance\":0.00001,\"attachedMinGap\":0.003999942716302156,\"attachedMinSignedDistance\":-0.0001995334717708293,\"worstAttachedSample\":{\"panelId\":35,\"point\":[0.5556944608688354,0.022419530898332596,-0.2349306046962738],\"distance\":-0.0001995334717708293,\"sampleKind\":\"inner-vertex\",\"sourceFace\":9334,\"renderedVertex\":16566,\"cracked\":true,\"loose\":false,\"supportOnly\":false,\"complexSurface\":false,\"lift\":0.03458215801090193},\"attachedMaxSignedDistance\":0.008688235851695847,\"worstAttachedMaxSample\":{\"panelId\":29,\"point\":[0.9770212173461914,0.14813801646232605,0.2648613452911377],\"distance\":0.008688235851695847,\"sampleKind\":\"inner-vertex\",\"sourceFace\":9876,\"renderedVertex\":13982},\"attachedOuterMaxSignedDistance\":0.022144573874928467,\"attachedWallMaxSignedDistance\":0.017580815401359154,\"worstAttachedCorrection\":{\"panelId\":35,\"time\":11.92170000000298,\"attempt\":0,\"point\":[0.5138184866956216,0.01582725553393396,-0.22348078831736953],\"distance\":-0.006031205590462997,\"shift\":[-0.003127793184134196,0.00598886695300116,0.0010078453431490177],\"hitNormal\":[-0.4578684015162548,0.8766925359942584,0.14753550157472411],\"sampleKind\":\"outer-vertex\",\"sourceFace\":9316,\"renderedVertex\":16549,\"nearestFace\":{\"face\":9317,\"ids\":[4752,4741,4751],\"points\":[[0.517266035079956,0.02686198055744171,-0.23747289180755615],[0.4723455607891083,-0.008422955870628357,-0.16720929741859436],[0.5175174474716187,0.0051283761858940125,-0.10754618048667908]],\"normal\":[-0.4578684015162548,0.8766925359942584,0.14753550157472411],\"originalNormal\":[0.19532345015722818,0.21628976687710016,0.9565915986265646],\"normalDotOriginal\":0.24131840963649934,\"pointSignedPlaneDistance\":-0.006031205590463008,\"nearestDistance\":0.006031205590462997,\"mappedNormalDots\":[-0.4502481026623127]},\"ownFaces\":[{\"face\":9316,\"ids\":[4752,4742,4741],\"points\":[[0.517266035079956,0.02686198055744171,-0.23747289180755615],[0.47126030921936035,0.03242449462413788,-0.20474934577941895],[0.4723455607891083,-0.008422955870628357,-0.16720929741859436]],\"normal\":[0.5150490977580483,0.5873930233350275,0.6242546459866809],\"originalNormal\":[0.15556063205818685,0.25527688371318574,0.9542717654815855],\"normalDotOriginal\":0.8257778068358654,\"pointSignedPlaneDistance\":0.0004772584328178609,\"nearestDistance\":0.0067032043937528705,\"mappedNormalDots\":[-0.02547082686813401]}],\"vertices\":[{\"index\":20,\"sourceFace\":9316,\"sourcePoint\":[0.517266035079956,0.02686198055744171,-0.23747289180755615],\"sourceNormal\":[-0.11770422126746725,-0.6944988437874409,0.7098007271577895],\"rendered\":[0.5154663457933661,0.025550239346958135,-0.23341799849757858],\"authoredNormal\":[0.17180389624193884,0.2703061175929472,0.9473214998235377],\"sourceNormalGap\":0.004000999999999991}],\"afterProjection\":{\"point\":[0.5103286662411759,0.01968002644939778,-0.2202897823623838],\"actualNearestSignedDistance\":-0.0005848449088275521,\"nearestFace\":9317,\"normal\":[-0.4578684015162548,0.8766925359942584,0.14753550157472411]}},\"attachedCorrectionMax\":0.006831205590462996,\"attachedCorrectionTotalMax\":0.013576008739502392,\"attachedCorrectedSamples\":3081,\"maxThicknessError\":1.0607913172692995e-7,\"attachedSamples\":16763,\"attachedSurfaceSamples\":199496,\"attachedViolations\":1,\"detachedSweepSamples\":2911,\"logicalSweepSamples\":12615,\"duplicateSweepSamples\":3425,\"zeroLengthSweepSamples\":6279,\"detachedMinSignedDistance\":null,\"detachedSamples\":0,\"detachedInteriorSamples\":0,\"detachedViolations\":0,\"wallSamples\":20108,\"drawCalls\":1,\"shellVertices\":77620,\"shellTriangles\":69544,\"patches\":180,\"debris\":{\"floorY\":-1.35,\"radius\":1.35,\"moving\":0,\"settled\":0,\"minY\":null,\"maxRadius\":0,\"pileTop\":-1.35,\"gridCells\":0},\"panelAreaCV\":0.6045358129609913,\"panelAreaRange\":[0.010699146429635466,0.14991484531395083],\"method\":\"Random-spaced Voronoi-clipped original triangles; majority bound cracked support, frozen rigid detached templates; dynamic BVH sweeps and signed vertex/face/edge/wall checks\"}\n\n1 !== 0\n",
+            "stack": "AssertionError [ERR_ASSERTION]: {\"thickness\":0.014,\"gap\":0.004,\"tolerance\":0.00001,\"attachedMinGap\":0.003999942716302156,\"attachedMinSignedDistance\":-0.0001995334717708293,\"worstAttachedSample\":{\"panelId\":35,\"point\":[0.5556944608688354,0.022419530898332596,-0.2349306046962738],\"distance\":-0.0001995334717708293,\"sampleKind\":\"inner-vertex\",\"sourceFace\":9334,\"renderedVertex\":16566,\"cracked\":true,\"loose\":false,\"supportOnly\":false,\"complexSurface\":false,\"lift\":0.03458215801090193},\"attachedMaxSignedDistance\":0.008688235851695847,\"worstAttachedMaxSample\":{\"panelId\":29,\"point\":[0.9770212173461914,0.14813801646232605,0.2648613452911377],\"distance\":0.008688235851695847,\"sampleKind\":\"inner-vertex\",\"sourceFace\":9876,\"renderedVertex\":13982},\"attachedOuterMaxSignedDistance\":0.022144573874928467,\"attachedWallMaxSignedDistance\":0.017580815401359154,\"worstAttachedCorrection\":{\"panelId\":35,\"time\":11.92170000000298,\"attempt\":0,\"point\":[0.5138184866956216,0.01582725553393396,-0.22348078831736953],\"distance\":-0.006031205590462997,\"shift\":[-0.003127793184134196,0.00598886695300116,0.0010078453431490177],\"hitNormal\":[-0.4578684015162548,0.8766925359942584,0.14753550157472411],\"sampleKind\":\"outer-vertex\",\"sourceFace\":9316,\"renderedVertex\":16549,\"nearestFace\":{\"face\":9317,\"ids\":[4752,4741,4751],\"points\":[[0.517266035079956,0.02686198055744171,-0.23747289180755615],[0.4723455607891083,-0.008422955870628357,-0.16720929741859436],[0.5175174474716187,0.0051283761858940125,-0.10754618048667908]],\"normal\":[-0.4578684015162548,0.8766925359942584,0.14753550157472411],\"originalNormal\":[0.19532345015722818,0.21628976687710016,0.9565915986265646],\"normalDotOriginal\":0.24131840963649934,\"pointSignedPlaneDistance\":-0.006031205590463008,\"nearestDistance\":0.006031205590462997,\"mappedNormalDots\":[-0.4502481026623127]},\"ownFaces\":[{\"face\":9316,\"ids\":[4752,4742,4741],\"points\":[[0.517266035079956,0.02686198055744171,-0.23747289180755615],[0.47126030921936035,0.03242449462413788,-0.20474934577941895],[0.4723455607891083,-0.008422955870628357,-0.16720929741859436]],\"normal\":[0.5150490977580483,0.5873930233350275,0.6242546459866809],\"originalNormal\":[0.15556063205818685,0.25527688371318574,0.9542717654815855],\"normalDotOriginal\":0.8257778068358654,\"pointSignedPlaneDistance\":0.0004772584328178609,\"nearestDistance\":0.0067032043937528705,\"mappedNormalDots\":[-0.02547082686813401]}],\"vertices\":[{\"index\":20,\"sourceFace\":9316,\"sourcePoint\":[0.517266035079956,0.02686198055744171,-0.23747289180755615],\"sourceNormal\":[-0.11770422126746725,-0.6944988437874409,0.7098007271577895],\"rendered\":[0.5154663457933661,0.025550239346958135,-0.23341799849757858],\"authoredNormal\":[0.17180389624193884,0.2703061175929472,0.9473214998235377],\"sourceNormalGap\":0.004000999999999991}],\"afterProjection\":{\"point\":[0.5103286662411759,0.01968002644939778,-0.2202897823623838],\"actualNearestSignedDistance\":-0.0005848449088275521,\"nearestFace\":9317,\"normal\":[-0.4578684015162548,0.8766925359942584,0.14753550157472411]}},\"attachedCorrectionMax\":0.006831205590462996,\"attachedCorrectionTotalMax\":0.013576008739502392,\"attachedCorrectedSamples\":3081,\"maxThicknessError\":1.0607913172692995e-7,\"attachedSamples\":16763,\"attachedSurfaceSamples\":199496,\"attachedViolations\":1,\"detachedSweepSamples\":2911,\"logicalSweepSamples\":12615,\"duplicateSweepSamples\":3425,\"zeroLengthSweepSamples\":6279,\"detachedMinSignedDistance\":null,\"detachedSamples\":0,\"detachedInteriorSamples\":0,\"detachedViolations\":0,\"wallSamples\":20108,\"drawCalls\":1,\"shellVertices\":77620,\"shellTriangles\":69544,\"patches\":180,\"debris\":{\"floorY\":-1.35,\"radius\":1.35,\"moving\":0,\"settled\":0,\"minY\":null,\"maxRadius\":0,\"pileTop\":-1.35,\"gridCells\":0},\"panelAreaCV\":0.6045358129609913,\"panelAreaRange\":[0.010699146429635466,0.14991484531395083],\"method\":\"Random-spaced Voronoi-clipped original triangles; majority bound cracked support, frozen rigid detached templates; dynamic BVH sweeps and signed vertex/face/edge/wall checks\"}\n\n1 !== 0\n\n    at geometryOK (D:\\squishy-studio\\.worktrees\\wax-product-integration\\tests\\helpers\\wax-style-probe.cjs:44:10)\n    at TestContext.<anonymous> (D:\\squishy-studio\\.worktrees\\wax-product-integration\\tests\\finished-scene-browser.test.cjs:101:7)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)"
+          },
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-butter-thin-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 40,
+            "p95": 94.40000000000055,
+            "max": 105.5,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "star-butter-thin-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "butter",
+      "thickness": "medium",
+      "name": "五角星/慢回弹/中",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "hardware-acceptance-pending",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-butter-medium-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 45,
+            "p95": 88.80000000000018,
+            "max": 100.10000000000036,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "star-butter-medium-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-butter-medium-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 44,
+            "p95": 83.30000000000018,
+            "max": 122.19999999999982,
+            "over100ms": 1,
+            "over250ms": 0
+          },
+          "screenshot": "star-butter-medium-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    },
+    {
+      "style": "star",
+      "core": "butter",
+      "thickness": "thick",
+      "name": "五角星/慢回弹/厚",
+      "preview": "merged-baseline",
+      "finishedFunctional": "verified",
+      "restore": "verified",
+      "collisionBlocker": false,
+      "performance": "BLOCKED-observed-long-frames",
+      "devices": [
+        {
+          "device": "desktop",
+          "evidence": "star-butter-thick-desktop.json",
+          "complete": true,
+          "performance": {
+            "samples": 22,
+            "p95": 166.69999999999982,
+            "max": 166.70000000000027,
+            "over100ms": 13,
+            "over250ms": 0
+          },
+          "screenshot": "star-butter-thick-desktop.png",
+          "bundleMatches": true
+        },
+        {
+          "device": "mobile",
+          "evidence": "star-butter-thick-mobile.json",
+          "complete": true,
+          "performance": {
+            "samples": 24,
+            "p95": 155.5999999999999,
+            "max": 161.0999999999999,
+            "over100ms": 10,
+            "over250ms": 0
+          },
+          "screenshot": "star-butter-thick-mobile.png",
+          "bundleMatches": true
+        }
+      ]
+    }
+  ]
+}

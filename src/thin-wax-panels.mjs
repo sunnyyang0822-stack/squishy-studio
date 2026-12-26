@@ -773,6 +773,21 @@ export function createVoronoiWax({ geometry, restPositions, restNormals, color =
           }
           if (!changed) break;
         }
+        // The clustered support proof samples triangle interiors. A curved
+        // star arm can still leave an isolated cracked vertex just inside the
+        // core after the last pass. Recheck the actual rendered inner vertices
+        // before upload and apply the same conservative outward correction.
+        if (panel.cracked) {
+          for (const vertex of mapped) {
+            const vertexNormal = hitNormal, distance = collisions.signedDistance(vertex.rendered, vertexNormal);
+            if (distance < .0005) {
+              const shift = vertexNormal.clone().multiplyScalar(.0005 - distance);
+              vertex.rendered.add(shift);
+              attachedCorrectionMax = Math.max(attachedCorrectionMax, shift.length());
+              attachedCorrectedSamples++;
+            }
+          }
+        }
         for (let i = 0; i < mapped.length; i++) attachedCorrectionTotalMax = Math.max(attachedCorrectionTotalMax, mapped[i].rendered.distanceTo(beforeCorrection[i]));
       } else if (!fullSurfaceSupport && panel.complexSurface && mapped.some((vertex, i) => vertex.p.distanceToSquared(panel.vertices[i].p) > 1e-14)) {
         const beforeCorrection = mapped.map(vertex => vertex.rendered.clone());
