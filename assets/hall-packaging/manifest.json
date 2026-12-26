@@ -3,7 +3,7 @@
   "styles": {
     "cloud": {
       "model": "/assets/hall-packaging/cloud.glb",
-      "bytes": 80236,
+      "bytes": 80308,
       "triangles": {
         "toy": 5420,
         "filmFront": 25942,
@@ -12,21 +12,21 @@
       "sourceTriangles": 14268,
       "toyScale": 0.7375,
       "pressure": 0,
-      "contactShare": 0.668,
+      "contactShare": 0.284,
       "stickers": 2,
       "chainBeads": 40,
       "clearance": {
-        "toyFilm": -0.00201,
+        "toyFilm": -0.00203,
         "toyBack": -0.004,
-        "sticker": -0.00133,
-        "stickerFloat": -0.00428,
+        "sticker": -0.00139,
+        "stickerFloat": -0.00429,
         "chain": null,
         "zipper": -0.001
       }
     },
     "star": {
       "model": "/assets/hall-packaging/star.glb",
-      "bytes": 85260,
+      "bytes": 85264,
       "triangles": {
         "toy": 5274,
         "filmFront": 25942,

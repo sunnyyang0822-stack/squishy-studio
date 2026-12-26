@@ -7,8 +7,8 @@
       5
     ],
     "fov": 17,
-    "tiltDegrees": 32,
-    "exposure": 1,
+    "tiltDegrees": 8,
+    "exposure": 0.88,
     "maxPixelRatio": 2,
     "toyLods": 0.38
   },
@@ -141,6 +141,7 @@
         "drop"
       ],
       "seed": 11,
+      "contactShareTarget": 0.42,
       "rotation": [
         0,
         0,
@@ -281,7 +282,7 @@
       ],
       "turn": 4.5,
       "tag": {
-        "shape": "tab",
+        "shape": "ticket",
         "turn": 2
       }
     }

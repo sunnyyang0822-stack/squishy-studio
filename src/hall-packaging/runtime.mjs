@@ -42,8 +42,8 @@ function studioEnvironment() {
   // steep slopes and creases that face the window catch it as large, sharp-edged
   // white reflections.
   const boxes = [
-    { az: [120, 150], el: [6, 30], power: 7, feather: 3 },      // side window, left
-    { az: [96, 108], el: [2, 16], power: 1.2, feather: 4 },     // low fill near the camera
+    { az: [120, 150], el: [6, 30], power: 3.8, feather: 3 },      // side window, left
+    { az: [96, 108], el: [2, 16], power: .55, feather: 4 },     // low fill near the camera
   ];
 
 
@@ -141,7 +141,7 @@ function dequantized(mesh) {
 // stay clear while folds, seams and grazing edges read as plastic.
 function film(options = {}) {
   const { roughnessMap = null, roughness = .04, base = .025, edge = 0, tint = .62, normalMap = null, normalScale = .55, alphaMap = null, toyRect = null } = options;
-  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0, roughness, roughnessMap, normalMap, alphaMap, side: THREE.DoubleSide, transparent: true, depthWrite: false, envMapIntensity: 1.35 });
+  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0, roughness, roughnessMap, normalMap, alphaMap, side: THREE.DoubleSide, transparent: true, depthWrite: false, envMapIntensity: 1.02 });
   if (normalMap) material.normalScale = new THREE.Vector2(normalScale, normalScale);
   if (alphaMap) material.alphaTest = .5;
   material.defines = { USE_UV: '' };

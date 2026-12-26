@@ -53,13 +53,19 @@ export function buildPackageGeometry(spec, id, toyGeometry) {
   // convex hull of the edge rectangle and the toy — touching the toy only at
   // those top points, with straight creases where the planes meet.
   const lower = new Float32Array(count), film = new Float32Array(count);
-  for (let k = 0; k < count; k++) lower[k] = toyTop[k] > 0 ? Math.max(edgeZ, toyTop[k] + bag.contactGap) : edgeZ;
+  const contactCandidates = [];
+  for (let k = 0; k < count; k++) if (toyTop[k] > 0) contactCandidates.push(k);
+  const rank = k => (Math.imul(k + 1, 1103515245) + style.seed * 12345) >>> 0;
+  contactCandidates.sort((a, b) => rank(a) - rank(b));
+  const target = style.contactShareTarget;
+  const contactSet = new Set(target === undefined ? contactCandidates : contactCandidates.slice(0, Math.max(1, Math.round(contactCandidates.length * target))));
+  for (let k = 0; k < count; k++) lower[k] = toyTop[k] > 0 ? Math.max(edgeZ, toyTop[k] + (contactSet.has(k) ? bag.contactGap : Math.max(bag.contactGap, .012))) : edgeZ;
   // The sheet presses onto the toy's upper face (smooth, bridging small dips)
   // and leaves its rim in straight slopes to the sealed edges: the upper convex
   // hull of the edge rectangle and the toy.
   const edgePoints = [];
   for (let i = 0; i <= 60; i++) { const f = i / 60; for (const [x, y] of [[-halfW + f * W, bodyBottom], [-halfW + f * W, bodyTop], [-halfW, bodyBottom + f * (bodyTop - bodyBottom)], [halfW, bodyBottom + f * (bodyTop - bodyBottom)]]) edgePoints.push(new THREE.Vector3(x, y, edgeZ), new THREE.Vector3(x, y, -1)); }
-  const supportCells = []; for (let k = 0; k < count; k++) if (toyTop[k] > 0) supportCells.push(k);
+  const supportCells = []; for (let k = 0; k < count; k++) if (toyTop[k] > 0 && contactSet.has(k)) supportCells.push(k);
   const hullHeights = raise => {
     const hull = new ConvexHull().setFromPoints([...edgePoints, ...supportCells.map(k => new THREE.Vector3(X(k), Y(k), lower[k] + raise))]), tris = [];
     for (const face of hull.faces) { if (face.normal.z <= 1e-4) continue; let e = face.edge; const vs = []; do { vs.push(e.head().point); e = e.next; } while (e !== face.edge); for (let i = 1; i < vs.length - 1; i++) tris.push(vs[0], vs[i], vs[i + 1]); }

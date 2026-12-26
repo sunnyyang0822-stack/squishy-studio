@@ -1,0 +1,31 @@
+{
+  "browser": "159.0.4402.78",
+  "errors": [
+    "404 http://127.0.0.1:45317/.local/reference/pvc-bag-hall.jpg",
+    "404 http://127.0.0.1:45317/.local/reference/pvc-bag-hall.jpg",
+    "404 http://127.0.0.1:45317/.local/reference/pvc-bag-hall.jpg"
+  ],
+  "pages": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "stats": "GPU 渲染总耗时 8081ms（含加载）\n名称检查：15 处全部放入牌面且字号 ≥ 10px\ncloud front 300×375px 2986.1ms 87362 tris 29 calls\nstar front 300×375px 321.6ms 82938 tris 30 calls\ncloud 白 200×250px 287ms 87362 tris 29 calls\ncloud 黑 200×250px 288.1ms 87362 tris 29 calls\ncloud 中灰 200×250px 288.4ms 87362 tris 29 calls\ncloud 大厅日间 200×250px 288.2ms 87362 tris 29 calls\ncloud 大厅夜间 200×250px 291.8ms 87362 tris 29 calls\ncloud 云朵 · 塑料高光与贴附 340×340px 275.8ms 81100 tris 25 calls\ncloud 云朵 · 吊牌与钢珠链 340×340px 233.2ms 84034 tris 21 calls\ncloud 云朵 · 上封口与贴纸 340×204px 253.7ms 77836 tris 18 calls\ncloud 云朵 · 下封口 340×153px 210.7ms 63948 tris 11 calls\nstar 五角星 · 塑料高光与贴附 340×340px 166.6ms 81466 tris 26 calls\nstar 五角星 · 吊牌与钢珠链 340×340px 247.4ms 79610 tris 22 calls\nstar 五角星 · 上封口与贴纸 340×204px 243.3ms 77178 tris 17 calls\nstar 五角星 · 下封口 340×153px 194ms 63802 tris 11 calls\ncloud 云朵 · 侧面 300×375px 278.7ms 87362 tris 29 calls\nstar 五角星 · 侧面 300×375px 281ms 82938 tris 30 calls\ncloud front 170×213px 292.2ms 87362 tris 29 calls\nstar front 170×213px 260ms 82938 tris 30 calls\ncloud front 170×213px 194.3ms 87362 tris 29 calls\nstar front 170×213px 168.4ms 82938 tris 30 calls"
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "stats": "GPU 渲染总耗时 3666ms（含加载）\n名称检查：15 处全部放入牌面且字号 ≥ 10px\ncloud front 600×750px 300.8ms 87362 tris 29 calls\nstar front 600×750px 198.6ms 82938 tris 30 calls\ncloud 白 400×500px 228.1ms 87362 tris 29 calls\ncloud 黑 400×500px 183.9ms 87362 tris 29 calls\ncloud 中灰 400×500px 185.2ms 87362 tris 29 calls\ncloud 大厅日间 400×500px 185.7ms 87362 tris 29 calls\ncloud 大厅夜间 400×500px 167.6ms 87362 tris 29 calls\ncloud 云朵 · 塑料高光与贴附 680×680px 159.7ms 81100 tris 25 calls\ncloud 云朵 · 吊牌与钢珠链 680×680px 142.3ms 84034 tris 21 calls\ncloud 云朵 · 上封口与贴纸 680×408px 139.2ms 77836 tris 18 calls\ncloud 云朵 · 下封口 680×306px 105ms 63948 tris 11 calls\nstar 五角星 · 塑料高光与贴附 680×680px 155.5ms 81466 tris 26 calls\nstar 五角星 · 吊牌与钢珠链 680×680px 164.3ms 79610 tris 22 calls\nstar 五角星 · 上封口与贴纸 680×408px 153.6ms 77178 tris 17 calls\nstar 五角星 · 下封口 680×306px 111.5ms 63802 tris 11 calls\ncloud 云朵 · 侧面 600×750px 177.4ms 87362 tris 29 calls\nstar 五角星 · 侧面 600×750px 169.6ms 82938 tris 30 calls\ncloud front 340×426px 185.3ms 87362 tris 29 calls\nstar front 340×426px 174.4ms 82938 tris 30 calls\ncloud front 340×426px 179.1ms 87362 tris 29 calls\nstar front 340×426px 177.1ms 82938 tris 30 calls"
+    },
+    {
+      "name": "small",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "stats": "GPU 渲染总耗时 3616ms（含加载）\n名称检查：15 处全部放入牌面且字号 ≥ 10px\ncloud front 600×750px 235.2ms 87362 tris 29 calls\nstar front 600×750px 190.4ms 82938 tris 30 calls\ncloud 白 400×500px 174.7ms 87362 tris 29 calls\ncloud 黑 400×500px 173.4ms 87362 tris 29 calls\ncloud 中灰 400×500px 186.7ms 87362 tris 29 calls\ncloud 大厅日间 400×500px 186.4ms 87362 tris 29 calls\ncloud 大厅夜间 400×500px 194.5ms 87362 tris 29 calls\ncloud 云朵 · 塑料高光与贴附 680×680px 178.4ms 81100 tris 25 calls\ncloud 云朵 · 吊牌与钢珠链 680×680px 152.5ms 84034 tris 21 calls\ncloud 云朵 · 上封口与贴纸 680×408px 152.2ms 77836 tris 18 calls\ncloud 云朵 · 下封口 680×306px 122.3ms 63948 tris 11 calls\nstar 五角星 · 塑料高光与贴附 680×680px 164.3ms 81466 tris 26 calls\nstar 五角星 · 吊牌与钢珠链 680×680px 164.4ms 79610 tris 22 calls\nstar 五角星 · 上封口与贴纸 680×408px 141.1ms 77178 tris 17 calls\nstar 五角星 · 下封口 680×306px 118.4ms 63802 tris 11 calls\ncloud 云朵 · 侧面 600×750px 178.2ms 87362 tris 29 calls\nstar 五角星 · 侧面 600×750px 174.7ms 82938 tris 30 calls\ncloud front 340×426px 182.7ms 87362 tris 29 calls\nstar front 340×426px 175.8ms 82938 tris 30 calls\ncloud front 340×426px 175.8ms 87362 tris 29 calls\nstar front 340×426px 173.4ms 82938 tris 30 calls"
+    }
+  ]
+}
