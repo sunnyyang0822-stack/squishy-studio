@@ -499,6 +499,7 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
           compactPanels: thinRecipe && feelId === 'slow-rebound' && style.id === 'donut',
           cacheAttachedPanels: !mediumRecipe && style.id !== 'paw',
           fullSurfaceSupport: (feelId === 'marshmallow' || feelId === 'slow-rebound') && isSurface,
+          performanceOptimizations: config.mode === 'finished' && thickRecipe && style.id === 'cloud',
           certifyClearance: config.mode === 'finished' && thickRecipe && style.id === 'cloud' && feelId === 'slow-rebound',
         });
         mesh.add(wax.group);
