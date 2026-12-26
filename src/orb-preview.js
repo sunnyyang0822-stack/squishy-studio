@@ -500,7 +500,7 @@ export function createOrbPreview(mount, { onUnavailable = () => {}, onSceneEvent
           cacheAttachedPanels: !mediumRecipe && style.id !== 'paw',
           fullSurfaceSupport: (feelId === 'marshmallow' || feelId === 'slow-rebound') && isSurface,
           performanceOptimizations: config.mode === 'finished' && thickRecipe && style.id === 'cloud',
-          certifyClearance: config.mode === 'finished' && thickRecipe && style.id === 'cloud' && feelId === 'slow-rebound',
+          certifyClearance: config.mode === 'finished' && thickRecipe && style.id === 'cloud',
         });
         mesh.add(wax.group);
         pivot.updateMatrixWorld(true); wax.setWorldMatrix(mesh.matrixWorld);
