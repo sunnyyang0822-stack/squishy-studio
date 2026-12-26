@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "note": "Shared hall packaging spec. Units match the GLB models (metres in glTF, toy ≈ 2 units). Display colours are hall-only proposals pending product review; they never change recipes or feel presets.",
+  "render": {
+    "aspect": [
+      4,
+      5
+    ],
+    "fov": 17,
+    "tiltDegrees": 32,
+    "exposure": 1,
+    "maxPixelRatio": 2,
+    "toyLods": 0.38
+  },
+  "frame": {
+    "left": -1.86,
+    "right": 2.9,
+    "bottom": -2.02,
+    "top": 2.56
+  },
+  "bag": {
+    "width": 3.4,
+    "bodyBottom": -1.5,
+    "bodyTop": 1.42,
+    "topSeal": 0.3,
+    "bottomSeal": 0.14,
+    "zipperDrop": 0.08,
+    "toyFill": 0.62,
+    "toyCenterY": -0.08,
+    "contactGap": 0.0015,
+    "grid": [
+      120,
+      110
+    ],
+    "hole": {
+      "x": 1.42,
+      "radius": 0.05
+    },
+    "backGrid": [
+      36,
+      32
+    ],
+    "folds": 3,
+    "foldAmplitude": [
+      0.06,
+      0.12
+    ],
+    "pinches": 6,
+    "edge": {
+      "wave": 0.004,
+      "reach": 0.5,
+      "cornerLift": 0.07,
+      "cornerReach": 0.55,
+      "pullScale": 0.16,
+      "kinkWidth": 0.55
+    },
+    "flaps": {
+      "count": 2,
+      "length": [
+        0.6,
+        0.85
+      ],
+      "height": [
+        0.38,
+        0.52
+      ],
+      "width": 0.1
+    },
+    "sag": 0.03
+  },
+  "tag": {
+    "width": 1.32,
+    "height": 0.66,
+    "thickness": 0.028,
+    "radius": 0.1,
+    "printInset": 0.06,
+    "tilt": -6,
+    "anchor": [
+      0.16,
+      0.52
+    ]
+  },
+  "chain": {
+    "beadRadius": 0.02,
+    "pitch": 0.05,
+    "linkRadius": 0.0055,
+    "claspRadius": 0.026,
+    "claspLength": 0.09
+  },
+  "stickers": {
+    "max": 3,
+    "size": [
+      0.21,
+      0.31
+    ]
+  },
+  "palette": {
+    "rose": "#EFB3C9",
+    "coral": "#E9A39C",
+    "peach": "#EFBE99",
+    "lemon": "#EFDC9B",
+    "pistachio": "#CFD99E",
+    "mint": "#ADCFB4",
+    "aqua": "#A7D4CF",
+    "sky": "#AAC7E3",
+    "lavender": "#C6B4DC",
+    "cream": "#EDE1CF"
+  },
+  "styles": {
+    "orb": {
+      "color": "rose",
+      "seal": {
+        "top": "horizontal",
+        "bottom": "horizontal-fine"
+      },
+      "stickers": [
+        "heart",
+        "dot",
+        "sparkle"
+      ],
+      "seed": 3,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": -4.5,
+      "tag": {
+        "shape": "pill",
+        "turn": 4
+      }
+    },
+    "cloud": {
+      "color": "cream",
+      "seal": {
+        "top": "vertical-fine",
+        "bottom": "vertical"
+      },
+      "stickers": [
+        "sparkle",
+        "drop"
+      ],
+      "seed": 11,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": 5,
+      "tag": {
+        "shape": "cloud",
+        "turn": -3
+      }
+    },
+    "paw": {
+      "color": "peach",
+      "seal": {
+        "top": "check",
+        "bottom": "horizontal"
+      },
+      "stickers": [
+        "heart",
+        "dot"
+      ],
+      "seed": 23,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": -3.5,
+      "tag": {
+        "shape": "scallop",
+        "turn": 6
+      }
+    },
+    "cylinder": {
+      "color": "mint",
+      "seal": {
+        "top": "vertical",
+        "bottom": "vertical-fine"
+      },
+      "stickers": [
+        "leaf",
+        "dot"
+      ],
+      "seed": 31,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": 4,
+      "tag": {
+        "shape": "tab",
+        "turn": -5
+      }
+    },
+    "donut": {
+      "color": "coral",
+      "seal": {
+        "top": "check",
+        "bottom": "check-fine"
+      },
+      "stickers": [
+        "sprinkle",
+        "dot"
+      ],
+      "seed": 41,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": -5,
+      "tag": {
+        "shape": "rounded",
+        "turn": 3
+      }
+    },
+    "pyramid": {
+      "color": "sky",
+      "seal": {
+        "top": "horizontal",
+        "bottom": "vertical-fine"
+      },
+      "stickers": [
+        "sparkle",
+        "dot"
+      ],
+      "seed": 53,
+      "rotation": [
+        0,
+        0.35,
+        0
+      ],
+      "turn": 3.5,
+      "tag": {
+        "shape": "ticket",
+        "turn": -4
+      }
+    },
+    "flower": {
+      "color": "lavender",
+      "seal": {
+        "top": "check-fine",
+        "bottom": "horizontal-fine"
+      },
+      "stickers": [
+        "leaf",
+        "sparkle"
+      ],
+      "seed": 61,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": -4,
+      "tag": {
+        "shape": "arch",
+        "turn": 5
+      }
+    },
+    "star": {
+      "color": "lemon",
+      "seal": {
+        "top": "vertical",
+        "bottom": "horizontal-fine"
+      },
+      "stickers": [
+        "star",
+        "dot",
+        "sparkle"
+      ],
+      "seed": 71,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "turn": 4.5,
+      "tag": {
+        "shape": "tab",
+        "turn": 2
+      }
+    }
+  }
+}
