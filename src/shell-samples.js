@@ -87,9 +87,13 @@ export function createShellSamples(mount, { onSelect = () => {}, onUnavailable =
     }
     materials.wax.thickness = thicknesses[thickness];
     for (const [id, material] of Object.entries(materials)) {
+      // Media emulation can update matchMedia.matches before dispatching its
+      // change event. Read it at the update boundary so a color change never
+      // starts a full-speed transition after reduced motion was requested.
+      pigments[id].setReducedMotion(motion.matches);
       pigments[id].select(new THREE.Color(color(draft.shellColors[id])).toArray(), heights[id]);
       // Reopening a recipe starts at its actual colors. Later edits animate.
-      if (!initialized) pigments[id].step(1);
+      if (!initialized || motion.matches) pigments[id].step(1);
       material.color.setScalar(chosen && id !== selected ? .52 : 1);
       samples[id].position.z = chosen && id !== selected ? -.3 : 0;
     }

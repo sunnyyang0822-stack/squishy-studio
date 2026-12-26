@@ -380,3 +380,29 @@ test('手机高 DPR 成品铺满宿主、中心和边缘可按，隐藏样片丢
     } finally { await page.close(); }
   }
 });
+
+test('本机作品列表严格校验配方，打开后可重新试捏', async () => {
+  const page = await browser.newPage({ deviceScaleFactor: .5 });
+  const id = '0123456789abcdef0123456789abcdef';
+  try {
+    await page.addInitScript(({ id }) => {
+      localStorage.setItem('squishy-studio:work:' + id, JSON.stringify({
+        id, version: 1, recipeVersion: 1, createdAt: Date.now(),
+        recipe: {
+          styleId: 'orb', coreMaterial: 'clay', coreColor: 'rose',
+          shellMaterial: 'wax', shellColor: 'coral', waxThickness: 'medium',
+        },
+      }));
+    }, { id });
+    await page.goto(base + '/works/');
+    await page.getByRole('button', { name: /^打开/ }).click();
+    await page.waitForURL('**/make/?work=' + id);
+    await waitPlay(page);
+    assert.equal(await page.locator('.recipe-caption').isVisible(), true);
+    await page.getByRole('button', { name: '返回修改' }).click();
+    await waitSamples(page);
+    await page.getByRole('button', { name: '合成捏捏' }).click();
+    await waitPlay(page);
+    assert.match(await page.locator('.recipe-caption').innerText(), /黏土/);
+  } finally { await page.close(); }
+});

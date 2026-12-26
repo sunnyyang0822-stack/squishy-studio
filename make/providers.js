@@ -1,6 +1,7 @@
 import { createModelPreview } from '../detail/adapters.js';
 import { feelFor } from './recipe.mjs';
 import { finishedSupport } from './capabilities.mjs';
+import * as localWorks from '../src/local-works.mjs';
 export { finishedSupport } from './capabilities.mjs';
 
 function existingScene(mount, { mode, onUnavailable }) {
@@ -65,4 +66,5 @@ export function createFinishedScene(mount, options) {
 // C and D supply their own implementations after the contract is confirmed.
 // No dead sound/save controls are rendered before that handoff.
 export const audioProvider = null;
-export const worksProvider = null;
+export const worksProvider = localWorks;
+
