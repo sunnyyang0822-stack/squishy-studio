@@ -1,0 +1,99 @@
+.works-page {
+  width: min(940px, calc(100% - 32px));
+  margin: clamp(18px, 5vh, 54px) auto 0;
+  padding-bottom: max(44px, env(safe-area-inset-bottom));
+}
+.works-page h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 12px; }
+.works-page h1, .works-page .works-note, .works-content, .works-summary { text-align: center; }
+.works-note, .works-feedback, .works-summary, .work-problem, .work-view p, .works-empty p {
+  color: var(--sample-muted, var(--subtle));
+  margin: 10px auto;
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.works-note { max-width: 34em; }
+.works-note span { display: block; }
+.works-feedback:empty, .work-problem:empty, .works-summary:empty { display: none; }
+.works-content { margin-top: 28px; }
+.works-summary, .work-problem { color: var(--sample-ink); }
+.works-summary { max-width: 34em; margin-top: 28px; }
+.works-list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  max-width: 940px;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 24px;
+}
+.works-list:has(> :only-child) { max-width: 480px; }
+.work-row {
+  display: grid;
+  grid-template-columns: 30% 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  background: var(--sample-panel);
+  border-radius: 26px;
+  padding: 18px 18px 18px 6px;
+  box-shadow: 0 8px 24px var(--tray-shadow);
+  text-align: left;
+}
+.work-art {
+  aspect-ratio: 6 / 5;
+  mask: var(--shape) center / contain no-repeat;
+  background: radial-gradient(ellipse at 36% 27%, color-mix(in srgb, var(--shell), white 55%), var(--shell) 45%, color-mix(in srgb, var(--shell), #583957 39%) 84%);
+}
+.work-details { display: grid; gap: 4px; }
+.work-details h2, .works-empty h2, .work-view h2 { font-size: 20px; margin: 0; }
+.work-details time { font-size: 12px; color: var(--sample-muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.work-material { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.5; }
+.work-swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px #58395724; }
+.work-problem { grid-column: 1 / -1; margin: 14px 0 0 12px; }
+.works-button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--entry-bg, #b52e73);
+  color: var(--entry-ink, #fffafd);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.works-button:disabled { color: var(--sample-muted, var(--subtle)); background: transparent; cursor: default; }
+.works-button:focus-visible, .work-view .orb-input:focus-visible { outline: 3px solid var(--sample-ink, var(--ink)); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .works-button:enabled:hover { background: var(--sample-ink, var(--ink)); color: var(--sample-panel, var(--sky-top)); }
+}
+.works-button:enabled:active { opacity: .8; }
+.works-empty { margin: 8vh auto 0; max-width: 22em; text-wrap: balance; }
+.works-empty img { width: min(56vw, 218px); }
+.work-view {
+  border: none;
+  padding: 18px;
+  background: var(--sample-panel);
+  color: var(--sample-ink);
+  width: min(94vw, 640px);
+  border-radius: 26px;
+  max-height: 94dvh;
+  text-align: center;
+}
+.work-view::backdrop { background: rgba(35, 19, 53, .52); }
+.work-view header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.work-stage { position: relative; height: min(55dvh, 460px); }
+.work-stage canvas { display: block; width: 100%; height: 100%; }
+.work-stage .orb-input { position: absolute; border: 0; border-radius: 50%; background: transparent; touch-action: none; cursor: grab; }
+body:has(.work-view[open]) { overflow: hidden; }
+@media (max-width: 430px) {
+  .works-list { gap: 12px; }
+  .work-row { padding: 16px 14px 16px 4px; column-gap: 6px; }
+  .work-details h2 { font-size: 18px; }
+  .works-button { padding-inline: 14px; }
+}
+@media (max-width: 359px) {
+  .work-row { grid-template-columns: 25% 1fr auto; padding-right: 10px; }
+  .works-button { padding-inline: 12px; }
+}
